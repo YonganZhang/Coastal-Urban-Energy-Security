@@ -1,0 +1,316 @@
+{
+  "n_boot": 2000,
+  "predictor_blocks": {
+    "morphology": [
+      "mean_bldg_height_m",
+      "bldg_footprint_density_pct",
+      "far_proxy"
+    ],
+    "terrain_hazard": [
+      "mean_terrain_elev_m",
+      "mean_l3_gust_ms",
+      "mean_l3_water_depth_m"
+    ],
+    "transport": [
+      "log1p_detour_factor",
+      "road_blockage_d0_pct",
+      "topology_backup_gain_pp"
+    ]
+  },
+  "n_predictors": 9,
+  "matched_endpoints": [
+    {
+      "stage": "Absorptive",
+      "endpoint": "abs_power_loss_d0",
+      "endpoint_label": "Day-0 absorption power loss",
+      "scope": "pooled_51",
+      "scope_label": "Pooled (N=51)",
+      "n": 51,
+      "p": 9,
+      "r2": 0.7343602264578032,
+      "adj_r2": 0.6760490566558576,
+      "morphology_pct": 54.299388183868224,
+      "terrain_hazard_pct": 30.264597867402212,
+      "transport_pct": 15.436013948729565,
+      "r2_ci95": [
+        0.6985,
+        0.8796
+      ],
+      "morphology_pct_ci95": [
+        41.6504,
+        62.7727
+      ],
+      "terrain_hazard_pct_ci95": [
+        16.6811,
+        43.5733
+      ],
+      "transport_pct_ci95": [
+        6.0527,
+        35.3779
+      ]
+    },
+    {
+      "stage": "Absorptive",
+      "endpoint": "abs_power_loss_d0",
+      "endpoint_label": "Day-0 absorption power loss",
+      "scope": "hongkong_18",
+      "scope_label": "Hong Kong (N=18)",
+      "n": 18,
+      "p": 9,
+      "r2": 0.7495187367683688,
+      "adj_r2": 0.4677273156327837,
+      "morphology_pct": 69.40686332014381,
+      "terrain_hazard_pct": 19.217945582959832,
+      "transport_pct": 11.37519109689636,
+      "r2_ci95": [
+        0.7312,
+        1.0
+      ],
+      "morphology_pct_ci95": [
+        27.4948,
+        76.5141
+      ],
+      "terrain_hazard_pct_ci95": [
+        7.1428,
+        47.397
+      ],
+      "transport_pct_ci95": [
+        8.5589,
+        39.9731
+      ]
+    },
+    {
+      "stage": "Absorptive",
+      "endpoint": "abs_power_loss_d0",
+      "endpoint_label": "Day-0 absorption power loss",
+      "scope": "london_33",
+      "scope_label": "London (N=33)",
+      "n": 33,
+      "p": 9,
+      "r2": 0.6710720861647943,
+      "adj_r2": 0.5423611633597138,
+      "morphology_pct": 64.89468777830012,
+      "terrain_hazard_pct": 18.416549824724846,
+      "transport_pct": 16.688762396975026,
+      "r2_ci95": [
+        0.6306,
+        0.9315
+      ],
+      "morphology_pct_ci95": [
+        32.8848,
+        70.8125
+      ],
+      "terrain_hazard_pct_ci95": [
+        7.7818,
+        40.8211
+      ],
+      "transport_pct_ci95": [
+        13.0856,
+        49.0116
+      ]
+    },
+    {
+      "stage": "Responsive",
+      "endpoint": "resp_eens_per_cap_kwh",
+      "endpoint_label": "Per-capita response EENS",
+      "scope": "pooled_51",
+      "scope_label": "Pooled (N=51)",
+      "n": 51,
+      "p": 9,
+      "r2": 0.6752325049323331,
+      "adj_r2": 0.6039420791857721,
+      "morphology_pct": 40.444061978973174,
+      "terrain_hazard_pct": 43.66905376353604,
+      "transport_pct": 15.886884257490784,
+      "r2_ci95": [
+        0.6163,
+        0.9066
+      ],
+      "morphology_pct_ci95": [
+        24.4124,
+        56.9798
+      ],
+      "terrain_hazard_pct_ci95": [
+        26.454,
+        56.7391
+      ],
+      "transport_pct_ci95": [
+        6.1218,
+        33.3756
+      ]
+    },
+    {
+      "stage": "Responsive",
+      "endpoint": "resp_eens_per_cap_kwh",
+      "endpoint_label": "Per-capita response EENS",
+      "scope": "hongkong_18",
+      "scope_label": "Hong Kong (N=18)",
+      "n": 18,
+      "p": 9,
+      "r2": 0.6042885795937126,
+      "adj_r2": 0.15911323163663937,
+      "morphology_pct": 49.8355947270793,
+      "terrain_hazard_pct": 28.47956437714982,
+      "transport_pct": 21.684840895770883,
+      "r2_ci95": [
+        0.6179,
+        1.0
+      ],
+      "morphology_pct_ci95": [
+        22.2533,
+        66.7191
+      ],
+      "terrain_hazard_pct_ci95": [
+        9.1331,
+        47.4619
+      ],
+      "transport_pct_ci95": [
+        13.1151,
+        53.7311
+      ]
+    },
+    {
+      "stage": "Responsive",
+      "endpoint": "resp_eens_per_cap_kwh",
+      "endpoint_label": "Per-capita response EENS",
+      "scope": "london_33",
+      "scope_label": "London (N=33)",
+      "n": 33,
+      "p": 9,
+      "r2": 0.8818128920559308,
+      "adj_r2": 0.8355657628604255,
+      "morphology_pct": 77.51380438560432,
+      "terrain_hazard_pct": 5.919459277405987,
+      "transport_pct": 16.56673633698968,
+      "r2_ci95": [
+        0.3381,
+        0.9935
+      ],
+      "morphology_pct_ci95": [
+        29.5777,
+        81.055
+      ],
+      "terrain_hazard_pct_ci95": [
+        4.6917,
+        31.6338
+      ],
+      "transport_pct_ci95": [
+        9.3139,
+        55.387
+      ]
+    },
+    {
+      "stage": "Restorative",
+      "endpoint": "l3_wind_t95_h_k1",
+      "endpoint_label": "Single-feeder T95 recovery",
+      "scope": "pooled_51",
+      "scope_label": "Pooled (N=51)",
+      "n": 51,
+      "p": 9,
+      "r2": 0.8642454747178533,
+      "adj_r2": 0.8344457008754309,
+      "morphology_pct": 32.20653138356684,
+      "terrain_hazard_pct": 52.411765962547456,
+      "transport_pct": 15.381702653885716,
+      "r2_ci95": [
+        0.8198,
+        0.9346
+      ],
+      "morphology_pct_ci95": [
+        25.3234,
+        39.8646
+      ],
+      "terrain_hazard_pct_ci95": [
+        40.8954,
+        60.4133
+      ],
+      "transport_pct_ci95": [
+        7.9537,
+        28.1867
+      ]
+    },
+    {
+      "stage": "Restorative",
+      "endpoint": "l3_wind_t95_h_k1",
+      "endpoint_label": "Single-feeder T95 recovery",
+      "scope": "hongkong_18",
+      "scope_label": "Hong Kong (N=18)",
+      "n": 18,
+      "p": 9,
+      "r2": 0.7723539004289308,
+      "adj_r2": 0.5162520384114779,
+      "morphology_pct": 39.536501943310384,
+      "terrain_hazard_pct": 28.71469481060296,
+      "transport_pct": 31.748803246086652,
+      "r2_ci95": [
+        0.7691,
+        1.0
+      ],
+      "morphology_pct_ci95": [
+        17.2166,
+        59.4504
+      ],
+      "terrain_hazard_pct_ci95": [
+        17.1551,
+        47.7611
+      ],
+      "transport_pct_ci95": [
+        12.2256,
+        54.5992
+      ]
+    },
+    {
+      "stage": "Restorative",
+      "endpoint": "l3_wind_t95_h_k1",
+      "endpoint_label": "Single-feeder T95 recovery",
+      "scope": "london_33",
+      "scope_label": "London (N=33)",
+      "n": 33,
+      "p": 9,
+      "r2": 0.4646544084817238,
+      "adj_r2": 0.255171350931094,
+      "morphology_pct": 44.90603041793232,
+      "terrain_hazard_pct": 17.48833245536625,
+      "transport_pct": 37.605637126701446,
+      "r2_ci95": [
+        0.3392,
+        0.9348
+      ],
+      "morphology_pct_ci95": [
+        16.0184,
+        56.5443
+      ],
+      "terrain_hazard_pct_ci95": [
+        6.5016,
+        64.5991
+      ],
+      "transport_pct_ci95": [
+        11.9078,
+        69.9526
+      ]
+    }
+  ],
+  "city_interaction_tests": {
+    "abs_power_loss_d0": {
+      "n": 51,
+      "df1": 9,
+      "df2": 31,
+      "f_stat": 1.6887,
+      "p_value": 0.13415002901117878
+    },
+    "resp_eens_per_cap_kwh": {
+      "n": 51,
+      "df1": 9,
+      "df2": 31,
+      "f_stat": 3.0673,
+      "p_value": 0.009554862923084606
+    },
+    "l3_wind_t95_h_k1": {
+      "n": 51,
+      "df1": 9,
+      "df2": 31,
+      "f_stat": 3.113,
+      "p_value": 0.008778528126724416
+    }
+  }
+}

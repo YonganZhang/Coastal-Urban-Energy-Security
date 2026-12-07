@@ -1,0 +1,107 @@
+[
+  {
+    "village": "Kai Kuk Shue Ha",
+    "district": "North District, NT",
+    "reported_days": 4
+  },
+  {
+    "village": "Lai Chi Wo",
+    "district": "North District, NT",
+    "reported_days": 4
+  },
+  {
+    "village": "Sam A Tsuen",
+    "district": "North District, NT",
+    "reported_days": 4
+  },
+  {
+    "village": "Kuk Po",
+    "district": "North District, NT",
+    "reported_days": 4
+  },
+  {
+    "village": "Fung Hang",
+    "district": "North District, NT",
+    "reported_days": 4
+  },
+  {
+    "village": "Kat O",
+    "district": "North District, NT (Islands)",
+    "reported_days": 4
+  },
+  {
+    "village": "Tap Mun and Tap Mun Fishermen's Village",
+    "district": "Tai Po",
+    "reported_days": 4
+  },
+  {
+    "village": "Chau Tau",
+    "district": "Yuen Long",
+    "reported_days": 3
+  },
+  {
+    "village": "Tung Shing Lei",
+    "district": "Yuen Long",
+    "reported_days": 3
+  },
+  {
+    "village": "Hadden Hill",
+    "district": "Yuen Long",
+    "reported_days": 3
+  },
+  {
+    "village": "Pak Sha Tsuen",
+    "district": "Yuen Long",
+    "reported_days": 3
+  },
+  {
+    "village": "Wong Nai Tun",
+    "district": "Yuen Long",
+    "reported_days": 3
+  },
+  {
+    "village": "Shek Tong Tsuen",
+    "district": "Yuen Long",
+    "reported_days": 3
+  },
+  {
+    "village": "Yeung Uk Tsuen",
+    "district": "Yuen Long",
+    "reported_days": 3
+  },
+  {
+    "village": "Tin Fu Tsai",
+    "district": "Tuen Mun",
+    "reported_days": 6
+  },
+  {
+    "village": "Tseng Tau Village",
+    "district": "Sai Kung",
+    "reported_days": 3
+  },
+  {
+    "village": "Lung Ha Wan",
+    "district": "Sai Kung",
+    "reported_days": 3
+  },
+  {
+    "village": "Wong Chuk Yeung",
+    "district": "Sai Kung",
+    "reported_days": 3
+  },
+  {
+    "village": "Ko Lau Wan",
+    "district": "Sai Kung",
+    "reported_days": 3
+  },
+  {
+    "village": "Mau Tso Ngam",
+    "district": "Kowloon Peak",
+    "reported_days": 3
+  },
+  {
+    "village": "Fu Yung Pit",
+    "district": "Kowloon Peak",
+    "reported_days": 3
+  }
+]

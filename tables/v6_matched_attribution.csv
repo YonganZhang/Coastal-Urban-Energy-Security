@@ -1,0 +1,10 @@
+stage,endpoint,scope,n,p,r2,adj_r2,r2_ci95,morphology_pct,morphology_ci95,terrain_hazard_pct,terrain_hazard_ci95,transport_pct,transport_ci95
+Absorptive,abs_power_loss_d0,Pooled (N=51),51,9,0.7344,0.676,0.699-0.880,54.3,41.7-62.8,30.3,16.7-43.6,15.4,6.1-35.4
+Absorptive,abs_power_loss_d0,Hong Kong (N=18),18,9,0.7495,0.4677,0.731-1.000,69.4,27.5-76.5,19.2,7.1-47.4,11.4,8.6-40.0
+Absorptive,abs_power_loss_d0,London (N=33),33,9,0.6711,0.5424,0.631-0.931,64.9,32.9-70.8,18.4,7.8-40.8,16.7,13.1-49.0
+Responsive,resp_eens_per_cap_kwh,Pooled (N=51),51,9,0.6752,0.6039,0.616-0.907,40.4,24.4-57.0,43.7,26.5-56.7,15.9,6.1-33.4
+Responsive,resp_eens_per_cap_kwh,Hong Kong (N=18),18,9,0.6043,0.1591,0.618-1.000,49.8,22.3-66.7,28.5,9.1-47.5,21.7,13.1-53.7
+Responsive,resp_eens_per_cap_kwh,London (N=33),33,9,0.8818,0.8356,0.338-0.994,77.5,29.6-81.1,5.9,4.7-31.6,16.6,9.3-55.4
+Restorative,l3_wind_t95_h_k1,Pooled (N=51),51,9,0.8642,0.8344,0.820-0.935,32.2,25.3-39.9,52.4,40.9-60.4,15.4,8.0-28.2
+Restorative,l3_wind_t95_h_k1,Hong Kong (N=18),18,9,0.7724,0.5163,0.769-1.000,39.5,17.2-59.5,28.7,17.2-47.8,31.7,12.2-54.6
+Restorative,l3_wind_t95_h_k1,London (N=33),33,9,0.4647,0.2552,0.339-0.935,44.9,16.0-56.5,17.5,6.5-64.6,37.6,11.9-70.0

@@ -1,0 +1,337 @@
+{
+  "generated_at_utc": "2026-12-05T12:21:22.399842+00:00",
+  "baseline_classification": "Harmonized analytical baselines representing seven literature paradigms",
+  "models": {
+    "ours_coupled": {
+      "label": "Ours (Coupled Urban-Energy-Transport)",
+      "reference": "This study (V5 coupled 3D-morphology + dynamic road-clearance hazard integral, tau_c=24h, M_surge=4.0)",
+      "macro_equation": "Dynamic road-clearance hazard integral: S_struct(t) = exp(-int_0^t h_crew(u)*A_road(u) du), A_road(u)=1-rb*exp(-u/24), h_crew ramps 0->1/tau_s on [0,24h] then surges to 4/tau_s",
+      "spatial_intensive_equation": "Coupled intensive outage risk (3D wind-shadow sheltering x radiality x OSM road-blockage impedance): (abs_power_loss_d0 / (1 + far_proxy)) * (1 - 0.5*k2_mesh_density_idx) * (1 + 0.5*road_blockage_d0_pct/100)"
+    },
+    "L1_hazus": {
+      "label": "L1: FEMA HAZUS-MH",
+      "reference": "FEMA HAZUS-MH Electric Power Technical Manual (fixed normal CDF restoration, mu=24h, sigma=12h; no 3D morphology, cascade, or road coupling)",
+      "macro_equation": "Truncated normal CDF: [Phi((t - 24)/12) - Phi(-2)] / [1 - Phi(-2)]",
+      "spatial_intensive_equation": "Intensive direct wind/flood hazard fragility: mean_l3_gust_ms^2 * (1 + mean_l3_water_depth_m)"
+    },
+    "L2_panteli": {
+      "label": "L2: Panteli & Mancarella (IEEE TPS)",
+      "reference": "Panteli & Mancarella (2015, 2017) IEEE Trans. Power Syst. (weather fragility + resilience trapezoid with 2h assessment plateau and road-free exponential restoration)",
+      "macro_equation": "Resilience trapezoid: R(t)=0 for t<2h; 1 - exp(-(t-2)/tau_road_free_mean) for t>=2h",
+      "spatial_intensive_equation": "Intensive weather fragility with transmission redundancy (no street clearance): abs_power_loss_d0 * (1 - 0.15*k2_mesh_density_idx)"
+    },
+    "L3_ouyang": {
+      "label": "L3: Ouyang & Duenas-Osorio",
+      "reference": "Ouyang & Duenas-Osorio (2012, 2014) Struct. Saf. / Reliab. Eng. Syst. Saf. (interdependent power-water-transport topology cascade without 72h energy/storage dispatch)",
+      "macro_equation": "Interdependent topology-road cascade: 1 - [(1 - tail_topo)*exp(-t/tau_fast) + tail_topo*exp(-t/tau_struct)], tail_topo = clip(road_free_tail*(1 + 0.5*road_block), 0, 0.99)",
+      "spatial_intensive_equation": "Intensive topological connectivity cascade: (1 - k2_mesh_density_idx)*abs_power_loss_d0 + 0.25*(1 - primary_route_access_d0)"
+    },
+    "L4_xu2025": {
+      "label": "L4: Xu et al. (2025, Nat. Commun.)",
+      "reference": "Xu et al. (2025) Nature Communications (regional climate-grid-renewables coupling without 3D building wind-shadow or real OSM street blockage)",
+      "macro_equation": "Road-free two-tier grid+dispatch recovery: duration_curve(..., road_block=0)",
+      "spatial_intensive_equation": "Intensive per-capita regional grid-node EENS + PV damage (no street blockage): (l3_wind_eens_mwh_k2 / night_pop) * (1 + l3_compound_pv_damage_fraction)"
+    },
+    "L5_nateghi_ml": {
+      "label": "L5: Guikema / Nateghi / Wanik (Statistical/ML)",
+      "reference": "Nateghi, Guikema & Quiring (2011, 2014) Risk Anal. / Wanik et al. (2015) (out-of-sample weather + urban-density statistical/ML outage model without physical grid or road-clearance coupling)",
+      "macro_equation": "Log-normal duration regression: Phi((ln(t) - ln(0.5*tau_road_free_mean)) / 1.1)",
+      "spatial_intensive_equation": "Out-of-sample weather-density regression: (mean_l3_gust_ms/25)^3 * (1 + mean_l3_pluvial_flood_m) / (1 + pop_density_k_per_km2/10)"
+    },
+    "L6_ma_microgrid": {
+      "label": "L6: Ma / Mancarella (Microgrid PV+BESS)",
+      "reference": "Ma et al. (2018) IEEE Trans. Smart Grid / Mancarella (local PV+BESS microgrid islanding without city-wide feeder rerouting or road-clearance dynamics)",
+      "macro_equation": "Local islanding buffer (15% of fast tier) + road-free two-tier exponential recovery",
+      "spatial_intensive_equation": "Local PV/BESS survivability deficit (no 3D wind-shadow or road blockage): abs_power_loss_d0 * (1 - 0.3 * survivable_mw_per_100mw_installed/100)"
+    },
+    "L7_reed_exp": {
+      "label": "L7: Reed / Kwasinski (Independent Exponential)",
+      "reference": "Reed et al. (2009) IEEE Syst. J. / Kwasinski (2016) (classic multi-hazard independent single-rate exponential restoration without road-clearance ramp or crew surge)",
+      "macro_equation": "Single-rate exponential: 1 - exp(-t / tau_road_free_mean)",
+      "spatial_intensive_equation": "Independent multi-hazard fragility: (mean_l3_gust_ms/30)^2 + mean_l3_water_depth_m"
+    }
+  },
+  "viirs_cloud_mask_audit": {
+    "granule": "VNP46A2.A2018260.h29v06.002.2025003232123.h5",
+    "date": "2018-09-17",
+    "total_hk_districts": 18,
+    "districts_100pct_qf255_cloud": 12,
+    "qf255_district_codes": [
+      "YTM",
+      "SSP",
+      "KLC",
+      "WTS",
+      "KC",
+      "TW",
+      "TM",
+      "YL",
+      "TP",
+      "ST",
+      "SK",
+      "ILD"
+    ],
+    "decision": "Excluded from primary spatial validation due to post-typhoon cloud contamination (QF=255); replaced with cloud-free LegCo village & UKPN geocoded ground truth."
+  },
+  "benchmark_1_hk_mangkhut_gt24h": {
+    "ours_coupled": {
+      "observed_households": 13500.0,
+      "predicted_households": 11376.413717680467,
+      "absolute_error": 2123.586282319533,
+      "relative_error": 0.15730268757922466,
+      "predicted_t95_h": 98.0
+    },
+    "L1_hazus": {
+      "observed_households": 13500.0,
+      "predicted_households": 16062.460553534436,
+      "absolute_error": 2562.4605535344363,
+      "relative_error": 0.1898118928544027,
+      "predicted_t95_h": 44.0
+    },
+    "L2_panteli": {
+      "observed_households": 13500.0,
+      "predicted_households": 18454.57449085427,
+      "absolute_error": 4954.574490854269,
+      "relative_error": 0.367005517841057,
+      "predicted_t95_h": 127.0
+    },
+    "L3_ouyang": {
+      "observed_households": 13500.0,
+      "predicted_households": 9325.29586916069,
+      "absolute_error": 4174.704130839311,
+      "relative_error": 0.3092373430251341,
+      "predicted_t95_h": 225.0
+    },
+    "L4_xu2025": {
+      "observed_households": 13500.0,
+      "predicted_households": 8823.635853799793,
+      "absolute_error": 4676.364146200207,
+      "relative_error": 0.3463973441629783,
+      "predicted_t95_h": 219.0
+    },
+    "L5_nateghi_ml": {
+      "observed_households": 13500.0,
+      "predicted_households": 14019.902234475589,
+      "absolute_error": 519.9022344755886,
+      "relative_error": 0.038511276627821375,
+      "predicted_t95_h": 127.0
+    },
+    "L6_ma_microgrid": {
+      "observed_households": 13500.0,
+      "predicted_households": 8820.400451014502,
+      "absolute_error": 4679.599548985498,
+      "relative_error": 0.3466370036285554,
+      "predicted_t95_h": 219.0
+    },
+    "L7_reed_exp": {
+      "observed_households": 13500.0,
+      "predicted_households": 17584.39133357687,
+      "absolute_error": 4084.3913335768702,
+      "relative_error": 0.3025475061908793,
+      "predicted_t95_h": 125.0
+    }
+  },
+  "benchmark_2a_hk_legco_villages": {
+    "n_districts": 18,
+    "positive_districts": 6,
+    "positive_unit_codes": [
+      "NTH",
+      "SK",
+      "ST",
+      "TM",
+      "TP",
+      "YL"
+    ],
+    "total_villages": 21,
+    "models": {
+      "ours_coupled": {
+        "roc_auc": 0.8472222222222222,
+        "recall_top_20pct": 0.5,
+        "spearman_rho": 0.5683134045897674
+      },
+      "L1_hazus": {
+        "roc_auc": 0.3194444444444444,
+        "recall_top_20pct": 0.0,
+        "spearman_rho": -0.3382817884462901
+      },
+      "L2_panteli": {
+        "roc_auc": 0.7638888888888888,
+        "recall_top_20pct": 0.3333333333333333,
+        "spearman_rho": 0.4686740414474056
+      },
+      "L3_ouyang": {
+        "roc_auc": 0.8194444444444444,
+        "recall_top_20pct": 0.5,
+        "spearman_rho": 0.5375605147310138
+      },
+      "L4_xu2025": {
+        "roc_auc": 0.3472222222222222,
+        "recall_top_20pct": 0.0,
+        "spearman_rho": -0.22142080698302627
+      },
+      "L5_nateghi_ml": {
+        "roc_auc": 0.75,
+        "recall_top_20pct": 0.3333333333333333,
+        "spearman_rho": 0.38871652781464616
+      },
+      "L6_ma_microgrid": {
+        "roc_auc": 0.5,
+        "recall_top_20pct": 0.16666666666666666,
+        "spearman_rho": 0.07503705125535891
+      },
+      "L7_reed_exp": {
+        "roc_auc": 0.2777777777777778,
+        "recall_top_20pct": 0.0,
+        "spearman_rho": -0.3899466434089963
+      }
+    }
+  },
+  "benchmark_2b_london_ukpn_boroughs": {
+    "n_boroughs": 33,
+    "boroughs_with_faults": 31,
+    "total_stages_in_gl": 360,
+    "total_customers_in_gl": 9856,
+    "top_quartile_positive_boroughs": 9,
+    "models": {
+      "ours_coupled": {
+        "roc_auc": 0.8148148148148148,
+        "recall_top_20pct": 0.3333333333333333,
+        "spearman_rho": 0.18087597132621405
+      },
+      "L1_hazus": {
+        "roc_auc": 0.7685185185185185,
+        "recall_top_20pct": 0.3333333333333333,
+        "spearman_rho": 0.3085924612460177
+      },
+      "L2_panteli": {
+        "roc_auc": 0.8101851851851852,
+        "recall_top_20pct": 0.4444444444444444,
+        "spearman_rho": 0.14978268974887965
+      },
+      "L3_ouyang": {
+        "roc_auc": 0.7268518518518519,
+        "recall_top_20pct": 0.3333333333333333,
+        "spearman_rho": 0.09844989569595587
+      },
+      "L4_xu2025": {
+        "roc_auc": 0.6759259259259259,
+        "recall_top_20pct": 0.3333333333333333,
+        "spearman_rho": 0.19725845301749775
+      },
+      "L5_nateghi_ml": {
+        "roc_auc": 0.9722222222222222,
+        "recall_top_20pct": 0.7777777777777778,
+        "spearman_rho": 0.5091942778739815
+      },
+      "L6_ma_microgrid": {
+        "roc_auc": 0.7777777777777778,
+        "recall_top_20pct": 0.5555555555555556,
+        "spearman_rho": 0.15446339880353213
+      },
+      "L7_reed_exp": {
+        "roc_auc": 0.7129629629629629,
+        "recall_top_20pct": 0.3333333333333333,
+        "spearman_rho": 0.30892679760706426
+      }
+    }
+  },
+  "benchmark_3_london_ukpn_iis": {
+    "greater_london_full": {
+      "description": "Greater London full-territory UKPN IIS (LPN+EPN+SPN inside boundary, excl. reinteruption_stage=='Y', 1h)",
+      "min_duration_h": 0.0,
+      "n_records": 333,
+      "total_customers": 9856.0,
+      "measured_t95_h": 23.1,
+      "models": {
+        "ours_coupled": {
+          "restoration_curve_rmse_1h": 0.07350941679515352,
+          "t95_absolute_error_h": 10.100000000000001,
+          "predicted_t95_h": 13.0
+        },
+        "L1_hazus": {
+          "restoration_curve_rmse_1h": 0.35616985899966347,
+          "t95_absolute_error_h": 20.9,
+          "predicted_t95_h": 44.0
+        },
+        "L2_panteli": {
+          "restoration_curve_rmse_1h": 0.10877987286909081,
+          "t95_absolute_error_h": 5.100000000000001,
+          "predicted_t95_h": 18.0
+        },
+        "L3_ouyang": {
+          "restoration_curve_rmse_1h": 0.07503089583504513,
+          "t95_absolute_error_h": 11.100000000000001,
+          "predicted_t95_h": 12.0
+        },
+        "L4_xu2025": {
+          "restoration_curve_rmse_1h": 0.07526187534975139,
+          "t95_absolute_error_h": 11.100000000000001,
+          "predicted_t95_h": 12.0
+        },
+        "L5_nateghi_ml": {
+          "restoration_curve_rmse_1h": 0.06509160508267008,
+          "t95_absolute_error_h": 7.100000000000001,
+          "predicted_t95_h": 16.0
+        },
+        "L6_ma_microgrid": {
+          "restoration_curve_rmse_1h": 0.0797101639593198,
+          "t95_absolute_error_h": 11.100000000000001,
+          "predicted_t95_h": 12.0
+        },
+        "L7_reed_exp": {
+          "restoration_curve_rmse_1h": 0.06776734325988956,
+          "t95_absolute_error_h": 7.100000000000001,
+          "predicted_t95_h": 16.0
+        }
+      }
+    },
+    "long_tail_gt24h_all_ukpn": {
+      "description": "UKPN-wide left-truncated long-tail storm faults (T >= 24h, conditional R_cond(t|T>=24h), 1h)",
+      "min_duration_h": 24.0,
+      "n_records": 2333,
+      "total_customers": 60692.0,
+      "measured_t95_h": 100.91666666666667,
+      "models": {
+        "ours_coupled": {
+          "restoration_curve_rmse_1h": 0.10846934155457869,
+          "t95_absolute_error_h": 9.083333333333329,
+          "predicted_t95_h": 110.0
+        },
+        "L1_hazus": {
+          "restoration_curve_rmse_1h": 0.1356524563551929,
+          "t95_absolute_error_h": 52.91666666666667,
+          "predicted_t95_h": 48.0
+        },
+        "L2_panteli": {
+          "restoration_curve_rmse_1h": 0.18414837077791624,
+          "t95_absolute_error_h": 60.91666666666667,
+          "predicted_t95_h": 40.0
+        },
+        "L3_ouyang": {
+          "restoration_curve_rmse_1h": 0.32585488180949673,
+          "t95_absolute_error_h": 194.08333333333331,
+          "predicted_t95_h": 295.0
+        },
+        "L4_xu2025": {
+          "restoration_curve_rmse_1h": 0.32485327966648875,
+          "t95_absolute_error_h": 194.08333333333331,
+          "predicted_t95_h": 295.0
+        },
+        "L5_nateghi_ml": {
+          "restoration_curve_rmse_1h": 0.08053942349504234,
+          "t95_absolute_error_h": 24.91666666666667,
+          "predicted_t95_h": 76.0
+        },
+        "L6_ma_microgrid": {
+          "restoration_curve_rmse_1h": 0.3298288118457853,
+          "t95_absolute_error_h": 195.08333333333331,
+          "predicted_t95_h": 296.0
+        },
+        "L7_reed_exp": {
+          "restoration_curve_rmse_1h": 0.18414837077791626,
+          "t95_absolute_error_h": 60.91666666666667,
+          "predicted_t95_h": 40.0
+        }
+      }
+    }
+  }
+}

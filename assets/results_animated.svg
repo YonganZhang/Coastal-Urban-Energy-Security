@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 392" width="1120" height="392" role="img" aria-label="Animated 8-Model External Benchmark Comparison across Super Typhoon Mangkhut and Storm Eunice">
+  <title>8-Model External Validation Benchmark: Coupled Physical Framework vs. 7 Literature Paradigms</title>
+  <style>
+    :root {
+      --bg: #FCFBF7;
+      --panel: #F5F1E8;
+      --inner: #FFFFFF;
+      --border: #DED7C6;
+      --ink: #18181B;
+      --sub: #52525B;
+      --muted: #71717A;
+      --ours: #0F766E;
+      --ours-soft: #CCFBF1;
+      --mech: #3B82F6;
+      --mech-muted: #94A3B8;
+      --ml: #D97706;
+      --track: #EAE4D3;
+      --blue: #1D4ED8;
+      --blue-soft: #DBEAFE;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0D1117;
+        --panel: #161B22;
+        --inner: #1E2530;
+        --border: #30363D;
+        --ink: #F0F6FC;
+        --sub: #C9D1D9;
+        --muted: #8B949E;
+        --ours: #2DD4BF;
+        --ours-soft: #11322F;
+        --mech: #60A5FA;
+        --mech-muted: #4B5563;
+        --ml: #FBBF24;
+        --track: #252D3A;
+        --blue: #60A5FA;
+        --blue-soft: #172A46;
+      }
+    }
+    text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: var(--ink); }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .outer { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+    .panel { fill: var(--panel); stroke: var(--border); stroke-width: 1.2; }
+    .bar-track { fill: var(--track); }
+    .grow-1 { animation: barGrow 10s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-box: fill-box; transform-origin: left center; }
+    .win-pulse { animation: winPulse 10s ease-in-out infinite; }
+    @keyframes barGrow {
+      0% { transform: scaleX(0.08); opacity: 0.4; }
+      14%, 92% { transform: scaleX(1); opacity: 1; }
+      100% { transform: scaleX(0.08); opacity: 0.4; }
+    }
+    @keyframes winPulse {
+      0%, 14% { opacity: 0.3; }
+      20%, 90% { opacity: 1; }
+      100% { opacity: 0.3; }
+    }
+  </style>
+
+  <rect class="outer" x="1" y="1" width="1118" height="390" rx="18"/>
+
+  <!-- Header & Legend -->
+  <text x="26" y="34" font-size="14" font-weight="800" letter-spacing="0.04em">EXTERNAL STORM BENCHMARK LEADERBOARD <tspan font-weight="500" fill="var(--sub)">(8 Models × 5 Observed Views)</tspan></text>
+  <g transform="translate(604, 21)">
+    <rect x="0" y="2" width="12" height="12" rx="3" fill="var(--ours)"/>
+    <text x="17" y="12" font-size="11.5" font-weight="700" fill="var(--ours)">Coupled (Ours · #1 on 4/5)</text>
+    <rect x="188" y="2" width="12" height="12" rx="3" fill="var(--mech-muted)"/>
+    <text x="205" y="12" font-size="11.5" fill="var(--sub)">Mechanistic (L1–L4, L6–L7)</text>
+    <rect x="372" y="2" width="12" height="12" rx="3" fill="var(--ml)"/>
+    <text x="389" y="12" font-size="11.5" fill="var(--sub)">Statistical/ML (L5)</text>
+  </g>
+
+  <!-- ================= PANEL A: B2a HK LEGCO SPATIAL AUC (Higher is better) ================= -->
+  <rect class="panel" x="22" y="50" width="526" height="284" rx="13"/>
+  <text x="40" y="76" font-size="13.5" font-weight="700">B2a · Typhoon Mangkhut Spatial Hotspot AUC <tspan fill="var(--ours)" font-weight="800">↑</tspan></text>
+  <text x="40" y="93" font-size="11.2" fill="var(--muted)">Hong Kong LegCo official multi-day village outage records (18 districts · higher is better)</text>
+
+  <!-- 8 Horizontal Bars (x=196..456, max width=260 for AUC=1.0) -->
+  <!-- Row 1: Coupled 0.8472 -> w=220 -->
+  <rect x="34" y="105" width="502" height="26" rx="6" fill="var(--ours-soft)" class="win-pulse"/>
+  <text x="42" y="122" font-size="11.8" font-weight="700" fill="var(--ours)">Coupled (This study)</text>
+  <rect class="bar-track" x="198" y="111" width="250" height="14" rx="4"/>
+  <rect class="grow-1" x="198" y="111" width="212" height="14" rx="4" fill="var(--ours)"/>
+  <text class="mono" x="526" y="122" text-anchor="end" font-size="11.8" font-weight="700" fill="var(--ours)">0.8472 #1</text>
+
+  <!-- Row 2: L3 Ouyang 0.8194 -> w=205 -->
+  <text x="42" y="150" font-size="11.5" fill="var(--sub)">L3 Ouyang &amp; Dueñas</text>
+  <rect class="bar-track" x="198" y="139" width="250" height="13" rx="4"/>
+  <rect class="grow-1" x="198" y="139" width="205" height="13" rx="4" fill="var(--mech)"/>
+  <text class="mono" x="526" y="150" text-anchor="end" font-size="11.5" fill="var(--sub)">0.8194</text>
+
+  <!-- Row 3: L2 Panteli 0.7639 -> w=191 -->
+  <text x="42" y="177" font-size="11.5" fill="var(--sub)">L2 Panteli &amp; Mancarella</text>
+  <rect class="bar-track" x="198" y="166" width="250" height="13" rx="4"/>
+  <rect class="grow-1" x="198" y="166" width="191" height="13" rx="4" fill="var(--mech-muted)"/>
+  <text class="mono" x="526" y="177" text-anchor="end" font-size="11.5" fill="var(--sub)">0.7639</text>
+
+  <!-- Row 4: L5 Nateghi ML 0.7500 -> w=188 -->
+  <text x="42" y="204" font-size="11.5" fill="var(--sub)">L5 Nateghi et al. (ML)</text>
+  <rect class="bar-track" x="198" y="193" width="250" height="13" rx="4"/>
+  <rect class="grow-1" x="198" y="193" width="188" height="13" rx="4" fill="var(--ml)"/>
+  <text class="mono" x="526" y="204" text-anchor="end" font-size="11.5" fill="var(--sub)">0.7500</text>
+
+  <!-- Row 5: L6 Ma Microgrid 0.5000 -> w=125 -->
+  <text x="42" y="231" font-size="11.5" fill="var(--sub)">L6 Ma et al. (Microgrid)</text>
+  <rect class="bar-track" x="198" y="220" width="250" height="13" rx="4"/>
+  <rect class="grow-1" x="198" y="220" width="125" height="13" rx="4" fill="var(--mech-muted)"/>
+  <text class="mono" x="526" y="231" text-anchor="end" font-size="11.5" fill="var(--sub)">0.5000</text>
+
+  <!-- Row 6: L4 Xu 2025 0.3472 -> w=87 -->
+  <text x="42" y="258" font-size="11.5" fill="var(--sub)">L4 Xu et al. (2025)</text>
+  <rect class="bar-track" x="198" y="247" width="250" height="13" rx="4"/>
+  <rect class="grow-1" x="198" y="247" width="87" height="13" rx="4" fill="var(--mech-muted)"/>
+  <text class="mono" x="526" y="258" text-anchor="end" font-size="11.5" fill="var(--sub)">0.3472</text>
+
+  <!-- Row 7: L1 FEMA HAZUS 0.3194 -> w=80 -->
+  <text x="42" y="285" font-size="11.5" fill="var(--sub)">L1 FEMA HAZUS-MH</text>
+  <rect class="bar-track" x="198" y="274" width="250" height="13" rx="4"/>
+  <rect class="grow-1" x="198" y="274" width="80" height="13" rx="4" fill="var(--mech-muted)"/>
+  <text class="mono" x="526" y="285" text-anchor="end" font-size="11.5" fill="var(--sub)">0.3194</text>
+
+  <!-- Row 8: L7 Reed Exp 0.2778 -> w=69 -->
+  <text x="42" y="312" font-size="11.5" fill="var(--sub)">L7 Reed et al. (Exp)</text>
+  <rect class="bar-track" x="198" y="301" width="250" height="13" rx="4"/>
+  <rect class="grow-1" x="198" y="301" width="69" height="13" rx="4" fill="var(--mech-muted)"/>
+  <text class="mono" x="526" y="312" text-anchor="end" font-size="11.5" fill="var(--sub)">0.2778</text>
+
+  <!-- ================= PANEL B: B3-TAIL UKPN LONG-TAIL RMSE (Lower is better) ================= -->
+  <rect class="panel" x="572" y="50" width="526" height="284" rx="13"/>
+  <text x="590" y="76" font-size="13.5" font-weight="700">B3-Tail · Storm Eunice T ≥ 24 h Curve RMSE <tspan fill="var(--ours)" font-weight="800">↓</tspan></text>
+  <text x="590" y="93" font-size="11.2" fill="var(--muted)">2,333 UKPN long-tail stages · observed T95 = 100.9 h (shorter bar = lower error)</text>
+
+  <!-- Scale max RMSE 0.35 -> 220px -->
+  <!-- Row 1: Coupled 0.1085 (110 h) -> w=68 -->
+  <rect x="584" y="105" width="502" height="26" rx="6" fill="var(--ours-soft)" class="win-pulse"/>
+  <text x="592" y="122" font-size="11.8" font-weight="700" fill="var(--ours)">Coupled (This study)</text>
+  <rect class="bar-track" x="748" y="111" width="218" height="14" rx="4"/>
+  <rect class="grow-1" x="748" y="111" width="68" height="14" rx="4" fill="var(--ours)"/>
+  <text class="mono" x="1078" y="122" text-anchor="end" font-size="11.4" font-weight="700" fill="var(--ours)">0.1085 (110h) #1</text>
+
+  <!-- Row 2: L1 HAZUS 0.1357 (48 h) -> w=85 -->
+  <text x="592" y="150" font-size="11.5" fill="var(--sub)">L1 FEMA HAZUS-MH</text>
+  <rect class="bar-track" x="748" y="139" width="218" height="13" rx="4"/>
+  <rect class="grow-1" x="748" y="139" width="85" height="13" rx="4" fill="var(--mech)"/>
+  <text class="mono" x="1078" y="150" text-anchor="end" font-size="11.3" fill="var(--sub)">0.1357 (48h)</text>
+
+  <!-- Row 3: L2 Panteli 0.1841 (40 h) -> w=115 -->
+  <text x="592" y="177" font-size="11.5" fill="var(--sub)">L2 Panteli &amp; Mancarella</text>
+  <rect class="bar-track" x="748" y="166" width="218" height="13" rx="4"/>
+  <rect class="grow-1" x="748" y="166" width="115" height="13" rx="4" fill="var(--mech-muted)"/>
+  <text class="mono" x="1078" y="177" text-anchor="end" font-size="11.3" fill="var(--sub)">0.1841 (40h)</text>
+
+  <!-- Row 4: L7 Reed 0.1841 (40 h) -> w=115 -->
+  <text x="592" y="204" font-size="11.5" fill="var(--sub)">L7 Reed et al. (Exp)</text>
+  <rect class="bar-track" x="748" y="193" width="218" height="13" rx="4"/>
+  <rect class="grow-1" x="748" y="193" width="115" height="13" rx="4" fill="var(--mech-muted)"/>
+  <text class="mono" x="1078" y="204" text-anchor="end" font-size="11.3" fill="var(--sub)">0.1841 (40h)</text>
+
+  <!-- Row 5: L4 Xu 2025 0.3249 (295 h) -> w=202 -->
+  <text x="592" y="231" font-size="11.5" fill="var(--sub)">L4 Xu et al. (2025)</text>
+  <rect class="bar-track" x="748" y="220" width="218" height="13" rx="4"/>
+  <rect class="grow-1" x="748" y="220" width="202" height="13" rx="4" fill="var(--mech-muted)"/>
+  <text class="mono" x="1078" y="231" text-anchor="end" font-size="11.3" fill="var(--sub)">0.3249 (295h)</text>
+
+  <!-- Row 6: L3 Ouyang 0.3259 (295 h) -> w=203 -->
+  <text x="592" y="258" font-size="11.5" fill="var(--sub)">L3 Ouyang &amp; Dueñas</text>
+  <rect class="bar-track" x="748" y="247" width="218" height="13" rx="4"/>
+  <rect class="grow-1" x="748" y="247" width="203" height="13" rx="4" fill="var(--mech-muted)"/>
+  <text class="mono" x="1078" y="258" text-anchor="end" font-size="11.3" fill="var(--sub)">0.3259 (295h)</text>
+
+  <!-- Row 7: L6 Ma Microgrid 0.3298 (296 h) -> w=205 -->
+  <text x="592" y="285" font-size="11.5" fill="var(--sub)">L6 Ma et al. (Microgrid)</text>
+  <rect class="bar-track" x="748" y="274" width="218" height="13" rx="4"/>
+  <rect class="grow-1" x="748" y="274" width="205" height="13" rx="4" fill="var(--mech-muted)"/>
+  <text class="mono" x="1078" y="285" text-anchor="end" font-size="11.3" fill="var(--sub)">0.3298 (296h)</text>
+
+  <!-- Row 8: L5 Nateghi ML 0.0805 (76 h) -> w=50 -->
+  <text x="592" y="312" font-size="11.5" fill="var(--sub)">L5 Nateghi et al. (Stat/ML)</text>
+  <rect class="bar-track" x="748" y="301" width="218" height="13" rx="4"/>
+  <rect class="grow-1" x="748" y="301" width="50" height="13" rx="4" fill="var(--ml)"/>
+  <text class="mono" x="1078" y="312" text-anchor="end" font-size="11.3" fill="var(--sub)">0.0805 (76h · ML)</text>
+
+  <!-- Bottom Summary Strip -->
+  <rect x="22" y="346" width="1076" height="30" rx="8" fill="var(--blue-soft)"/>
+  <text class="mono" x="560" y="365" text-anchor="middle" font-size="11.4" font-weight="700" fill="var(--blue)">Other Observed Views — B1 HK &gt;24h Outage Err: Coupled 15.7% (#1 Mech.) · B2b London Spatial AUC: Coupled 0.8148 (#1 Mech.) · B3-Primary 1h RMSE: 0.0735 (13h)</text>
+</svg>
