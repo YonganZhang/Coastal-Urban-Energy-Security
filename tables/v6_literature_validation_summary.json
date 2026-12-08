@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-08T04:46:03.625982+00:00",
-  "baseline_classification": "Harmonized analytical baselines representing seven literature paradigms plus three conventional ML comparators",
+  "generated_at_utc": "2026-12-08T04:52:58.551928+00:00",
+  "baseline_classification": "Harmonized analytical baselines representing seven literature paradigms plus three SOTA ML/DL comparators",
   "models": {
     "ours_coupled": {
       "label": "CUET (This study)",
@@ -50,23 +50,23 @@
       "macro_equation": "Single-rate exponential: 1 - exp(-t / tau_road_free_mean)",
       "spatial_intensive_equation": "Independent multi-hazard fragility: (mean_l3_gust_ms/30)^2 + mean_l3_water_depth_m"
     },
-    "M1_ridge": {
-      "label": "M1: Ridge Regression (Linear ML)",
-      "reference": "Standardized L2-regularized linear ML baseline (scikit-learn Ridge, alpha=10.0; out-of-fold 5-fold CV on spatial benchmarks, LOEO on macro restoration)",
-      "macro_equation": "Out-of-event Ridge regression predicting log(tau_eff) -> 1 - exp(-t / tau_hat)",
-      "spatial_intensive_equation": "5-fold out-of-fold Ridge regression on 9 standardized spatial features (zero leakage)"
+    "D1_xgb": {
+      "label": "D1: HistGBDT / XGBoost (Tabular SOTA)",
+      "reference": "Histogram Gradient Boosting Regressor (scikit-learn HistGradientBoosting, max_iter=80, max_depth=3; 5-fold OOF CV on spatial, LOEO on macro)",
+      "macro_equation": "Out-of-event HistGBDT predicting log(tau_eff) -> 1 - exp(-t / tau_hat)",
+      "spatial_intensive_equation": "5-fold out-of-fold HistGBDT on 9 spatial features (zero leakage)"
     },
-    "M2_rf": {
-      "label": "M2: Random Forest (Bagged Trees)",
-      "reference": "Random Forest Regressor (scikit-learn, 100 trees, max_depth=4; out-of-fold 5-fold CV on spatial benchmarks, LOEO on macro restoration)",
-      "macro_equation": "Out-of-event Random Forest predicting log(tau_eff) -> 1 - exp(-t / tau_hat)",
-      "spatial_intensive_equation": "5-fold out-of-fold Random Forest on 9 spatial features (zero leakage)"
+    "D2_ft_transformer": {
+      "label": "D2: FT-Transformer (Gorishniy et al., NeurIPS 2021)",
+      "reference": "PyTorch Feature Tokenizer + Multi-Head Self-Attention Transformer (d=16, 2 heads, [CLS] token; 5-fold OOF CV on spatial, LOEO on macro)",
+      "macro_equation": "Out-of-event PyTorch FT-Transformer predicting log(tau_eff) -> 1 - exp(-t / tau_hat)",
+      "spatial_intensive_equation": "5-fold out-of-fold PyTorch FT-Transformer on 9 tokenized spatial features (zero leakage)"
     },
-    "M3_gbdt": {
-      "label": "M3: Gradient Boosting (Boosted Trees)",
-      "reference": "Gradient Boosting Regressor (scikit-learn, 50 trees, max_depth=2, lr=0.05; out-of-fold 5-fold CV on spatial benchmarks, LOEO on macro restoration)",
-      "macro_equation": "Out-of-event Gradient Boosting predicting log(tau_eff) -> 1 - exp(-t / tau_hat)",
-      "spatial_intensive_equation": "5-fold out-of-fold Gradient Boosting on 9 spatial features (zero leakage)"
+    "D3_gat_transformer": {
+      "label": "D3: GAT + Temporal Transformer (Velickovic et al., ICLR 2018)",
+      "reference": "PyTorch Graph Attention Network (k-NN district adjacency, 5-fold OOF masked) + Temporal Self-Attention Transformer (LOEO hourly restoration)",
+      "macro_equation": "Out-of-event PyTorch Temporal Self-Attention Transformer predicting hourly restoration curve",
+      "spatial_intensive_equation": "5-fold out-of-fold PyTorch Graph Attention Network over district spatial adjacency (zero leakage)"
     }
   },
   "viirs_cloud_mask_audit": {
@@ -147,26 +147,26 @@
       "relative_error": 0.3025475061908793,
       "predicted_t95_h": 125.0
     },
-    "M1_ridge": {
+    "D1_xgb": {
       "observed_households": 13500.0,
-      "predicted_households": 439.32493087613767,
-      "absolute_error": 13060.675069123863,
-      "relative_error": 0.9674574125276936,
-      "predicted_t95_h": 17.0
-    },
-    "M2_rf": {
-      "observed_households": 13500.0,
-      "predicted_households": 199.51294191729704,
-      "absolute_error": 13300.487058082703,
-      "relative_error": 0.9852212635616817,
+      "predicted_households": 207.20498135164243,
+      "absolute_error": 13292.795018648358,
+      "relative_error": 0.9846514828628413,
       "predicted_t95_h": 15.0
     },
-    "M3_gbdt": {
+    "D2_ft_transformer": {
       "observed_households": 13500.0,
-      "predicted_households": 181.54127433122304,
-      "absolute_error": 13318.458725668777,
-      "relative_error": 0.9865524981976872,
+      "predicted_households": 179.47578685297003,
+      "absolute_error": 13320.52421314703,
+      "relative_error": 0.9867054972701503,
       "predicted_t95_h": 14.0
+    },
+    "D3_gat_transformer": {
+      "observed_households": 13500.0,
+      "predicted_households": 10.062366630881481,
+      "absolute_error": 13489.937633369118,
+      "relative_error": 0.9992546395088235,
+      "predicted_t95_h": 0.0
     }
   },
   "benchmark_2a_hk_legco_villages": {
@@ -222,20 +222,20 @@
         "recall_top_20pct": 0.0,
         "spearman_rho": -0.3899466434089963
       },
-      "M1_ridge": {
-        "roc_auc": 0.8472222222222222,
+      "D1_xgb": {
+        "roc_auc": 0.7777777777777778,
+        "recall_top_20pct": 0.6666666666666666,
+        "spearman_rho": 0.4612933478813047
+      },
+      "D2_ft_transformer": {
+        "roc_auc": 0.5972222222222222,
         "recall_top_20pct": 0.5,
-        "spearman_rho": 0.5240292431931621
+        "spearman_rho": 0.0934887851706111
       },
-      "M2_rf": {
-        "roc_auc": 0.6666666666666666,
-        "recall_top_20pct": 0.3333333333333333,
-        "spearman_rho": 0.2632447371909312
-      },
-      "M3_gbdt": {
-        "roc_auc": 0.5555555555555556,
-        "recall_top_20pct": 0.3333333333333333,
-        "spearman_rho": 0.07134670447230847
+      "D3_gat_transformer": {
+        "roc_auc": 0.7361111111111112,
+        "recall_top_20pct": 0.5,
+        "spearman_rho": 0.37272502508809424
       }
     }
   },
@@ -286,20 +286,20 @@
         "recall_top_20pct": 0.3333333333333333,
         "spearman_rho": 0.30892679760706426
       },
-      "M1_ridge": {
-        "roc_auc": 0.8888888888888888,
+      "D1_xgb": {
+        "roc_auc": 0.6759259259259259,
         "recall_top_20pct": 0.5555555555555556,
-        "spearman_rho": 0.325309279298348
+        "spearman_rho": 0.12136409905991812
       },
-      "M2_rf": {
-        "roc_auc": 0.8194444444444444,
-        "recall_top_20pct": 0.5555555555555556,
-        "spearman_rho": 0.11601471728317242
+      "D2_ft_transformer": {
+        "roc_auc": 0.375,
+        "recall_top_20pct": 0.1111111111111111,
+        "spearman_rho": -0.18087597132621405
       },
-      "M3_gbdt": {
-        "roc_auc": 0.6620370370370371,
-        "recall_top_20pct": 0.4444444444444444,
-        "spearman_rho": -0.0036835525066827002
+      "D3_gat_transformer": {
+        "roc_auc": 0.5069444444444444,
+        "recall_top_20pct": 0.3333333333333333,
+        "spearman_rho": 0.0511620137564028
       }
     }
   },
@@ -351,20 +351,20 @@
           "t95_absolute_error_h": 7.100000000000001,
           "predicted_t95_h": 16.0
         },
-        "M1_ridge": {
-          "restoration_curve_rmse_1h": 0.06550772141380842,
-          "t95_absolute_error_h": 5.100000000000001,
-          "predicted_t95_h": 18.0
-        },
-        "M2_rf": {
-          "restoration_curve_rmse_1h": 0.07085004564662392,
+        "D1_xgb": {
+          "restoration_curve_rmse_1h": 0.07225244542714145,
           "t95_absolute_error_h": 9.100000000000001,
           "predicted_t95_h": 14.0
         },
-        "M3_gbdt": {
-          "restoration_curve_rmse_1h": 0.06982871205003591,
-          "t95_absolute_error_h": 8.100000000000001,
-          "predicted_t95_h": 15.0
+        "D2_ft_transformer": {
+          "restoration_curve_rmse_1h": 0.0830548601456701,
+          "t95_absolute_error_h": 12.100000000000001,
+          "predicted_t95_h": 11.0
+        },
+        "D3_gat_transformer": {
+          "restoration_curve_rmse_1h": 0.16037819204521273,
+          "t95_absolute_error_h": 23.1,
+          "predicted_t95_h": 0.0
         }
       }
     },
@@ -415,20 +415,20 @@
           "t95_absolute_error_h": 60.91666666666667,
           "predicted_t95_h": 40.0
         },
-        "M1_ridge": {
-          "restoration_curve_rmse_1h": 0.1753323771714749,
-          "t95_absolute_error_h": 58.91666666666667,
-          "predicted_t95_h": 42.0
-        },
-        "M2_rf": {
-          "restoration_curve_rmse_1h": 0.19014704088426834,
+        "D1_xgb": {
+          "restoration_curve_rmse_1h": 0.19232086712707225,
           "t95_absolute_error_h": 62.91666666666667,
           "predicted_t95_h": 38.0
         },
-        "M3_gbdt": {
-          "restoration_curve_rmse_1h": 0.18839721356566264,
-          "t95_absolute_error_h": 61.91666666666667,
-          "predicted_t95_h": 39.0
+        "D2_ft_transformer": {
+          "restoration_curve_rmse_1h": 0.2049794233363912,
+          "t95_absolute_error_h": 65.91666666666667,
+          "predicted_t95_h": 35.0
+        },
+        "D3_gat_transformer": {
+          "restoration_curve_rmse_1h": 0.2732794380244749,
+          "t95_absolute_error_h": 214.08333333333331,
+          "predicted_t95_h": 315.0
         }
       }
     }

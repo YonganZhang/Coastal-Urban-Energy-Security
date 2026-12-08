@@ -73,7 +73,7 @@
 
 ---
 
-## External Benchmark Leaderboard (11 Models × 5 Observed Views (CUET + 7 Literature + 3 ML))
+## External Benchmark Leaderboard (11 Models × 5 Observed Views (CUET + 7 Literature + 3 SOTA ML/DL))
 
 <p align="center">
   <img src="assets/results_animated.svg" alt="Animated 8-Model External Benchmark Comparison" width="100%"/>
