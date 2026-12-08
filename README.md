@@ -26,6 +26,7 @@
 
 <p align="center">
   <a href="https://yonganzhang.github.io/Coastal-Urban-Energy-Security/"><img src="https://img.shields.io/badge/Interactive_Website-EN_%2F_%E4%B8%AD%E6%96%87-0F766E?style=flat-square&logo=googlechrome&logoColor=white" alt="Interactive Showcase"/></a>
+  <a href="https://yonganzhang.github.io/"><img src="https://img.shields.io/badge/Author_Homepage-yonganzhang.github.io-1D1D1F?style=flat-square&logo=homepage&logoColor=white" alt="Author Homepage"/></a>
   <img src="https://img.shields.io/badge/Journal-Applied_Energy-1D4ED8?style=flat-square" alt="Applied Energy"/>
   <a href="#quick-reproduction-3-steps"><img src="https://img.shields.io/badge/Compute_Capsule-Code_Ocean_Ready-1F2937?style=flat-square" alt="Code Ocean"/></a>
   <img src="https://img.shields.io/badge/Python-3.10+-2563EB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"/>
