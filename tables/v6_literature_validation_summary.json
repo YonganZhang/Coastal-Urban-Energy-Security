@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-12-08T04:52:58.551928+00:00",
+  "generated_at_utc": "2026-12-08T05:03:25.760336+00:00",
   "baseline_classification": "Harmonized analytical baselines representing seven literature paradigms plus three SOTA ML/DL comparators",
   "models": {
     "ours_coupled": {
       "label": "CUET (This study)",
-      "reference": "This study (Coastal Urban-Energy-Transport coupled model with dynamic access-gated restoration, tau_c=24h, M_surge=4.0)",
-      "macro_equation": "Dynamic access-gated restoration model: S_struct(t) = exp(-int_0^t h_crew(u)*A_road(u) du), A_road(u)=1-rb*exp(-u/24), h_crew ramps 0->1/tau_s on [0,24h] then surges to 4/tau_s",
+      "reference": "This study (Coastal Urban-Energy-Transport coupled model with Weibull decreasing-hazard fast tier k=0.7 and dynamic access-gated structural restoration, tau_c=24h, M_surge=4.0)",
+      "macro_equation": "Two-tier dynamic restoration: S_fast(t)=exp(-(t/tau_f)^0.7) + S_struct(t)=exp(-int_0^t h_crew(u)*A_road(u) du), A_road(u)=1-rb*exp(-u/24), h_crew ramps 0->1/tau_s on [0,24h] then surges to 4/tau_s",
       "spatial_intensive_equation": "Coupled intensive outage risk (3D wind-shadow sheltering x radiality x OSM road-blockage impedance): (abs_power_loss_d0 / (1 + far_proxy)) * (1 - 0.5*k2_mesh_density_idx) * (1 + 0.5*road_blockage_d0_pct/100)"
     },
     "L1_hazus": {
@@ -93,9 +93,9 @@
   "benchmark_1_hk_mangkhut_gt24h": {
     "ours_coupled": {
       "observed_households": 13500.0,
-      "predicted_households": 11376.413717680467,
-      "absolute_error": 2123.586282319533,
-      "relative_error": 0.15730268757922466,
+      "predicted_households": 11757.874867159033,
+      "absolute_error": 1742.1251328409671,
+      "relative_error": 0.12904630613636794,
       "predicted_t95_h": 98.0
     },
     "L1_hazus": {
@@ -312,9 +312,9 @@
       "measured_t95_h": 23.1,
       "models": {
         "ours_coupled": {
-          "restoration_curve_rmse_1h": 0.07350941679515352,
-          "t95_absolute_error_h": 10.100000000000001,
-          "predicted_t95_h": 13.0
+          "restoration_curve_rmse_1h": 0.05123572063854557,
+          "t95_absolute_error_h": 2.1000000000000014,
+          "predicted_t95_h": 21.0
         },
         "L1_hazus": {
           "restoration_curve_rmse_1h": 0.35616985899966347,
@@ -376,9 +376,9 @@
       "measured_t95_h": 100.91666666666667,
       "models": {
         "ours_coupled": {
-          "restoration_curve_rmse_1h": 0.10846934155457869,
-          "t95_absolute_error_h": 9.083333333333329,
-          "predicted_t95_h": 110.0
+          "restoration_curve_rmse_1h": 0.025561894210563364,
+          "t95_absolute_error_h": 7.916666666666671,
+          "predicted_t95_h": 93.0
         },
         "L1_hazus": {
           "restoration_curve_rmse_1h": 0.1356524563551929,
