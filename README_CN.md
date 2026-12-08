@@ -116,7 +116,7 @@ sha256sum -c SHA256SUMS.txt
 Coastal-Urban-Energy-Security/
 ├── assets/
 │   ├── hero_banner.svg             # 纯 CSS 驱动双城耦合机制动态 SVG 头图（自适应亮暗模式）
-│   ├── results_animated.svg        # 纯 CSS 驱动 8 模型实测基准对比动态 SVG
+│   ├── results_animated.svg        # 纯 CSS 驱动 11 模型实测基准对比动态 SVG
 │   ├── video_poster.png            # 1080p 科研影片（上集）高清封面
 │   ├── video_poster_ep2.png        # 1080p 科研影片（下集）高清封面
 │   └── video_preview.gif           # 可点击跳转 MP4 的高清动态预览图

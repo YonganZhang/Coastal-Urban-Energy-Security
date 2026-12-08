@@ -73,7 +73,7 @@
 
 ---
 
-## External Benchmark Leaderboard (8 Models × 5 Observed Views)
+## External Benchmark Leaderboard (11 Models × 5 Observed Views (CUET + 7 Literature + 3 ML))
 
 <p align="center">
   <img src="assets/results_animated.svg" alt="Animated 8-Model External Benchmark Comparison" width="100%"/>
@@ -83,7 +83,7 @@ Evaluated on authoritative storm records from **Super Typhoon Mangkhut** (HKO &a
 
 | Model Paradigm | Category | B1 HK &gt;24h Err ↓ | B2a HK LegCo AUC ↑ | B2b London UKPN AUC ↑ | B3 GL 1h RMSE ↓ (<i>T</i><sub>95</sub>) | B3 Tail RMSE ↓ (<i>T</i><sub>95</sub>) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Coupled (This study)** | **Coupled Physics** | **15.7%** | **0.8472** | **0.8148** | 0.0735 (13 h) | **0.1085 (110 h)** |
+| **CUET (This study)** | **Coupled Physics** | **15.7%** | **0.8472** | **0.8148** | 0.0735 (13 h) | **0.1085 (110 h)** |
 | L1 FEMA HAZUS-MH | Mechanistic | 19.0% | 0.3194 | 0.7685 | 0.3562 (44 h) | 0.1357 (48 h) |
 | L2 Panteli &amp; Mancarella | Mechanistic | 36.7% | 0.7639 | 0.8102 | 0.1088 (18 h) | 0.1841 (40 h) |
 | L3 Ouyang &amp; Dueñas-Osorio | Mechanistic | 30.9% | 0.8194 | 0.7269 | 0.0750 (12 h) | 0.3259 (295 h) |

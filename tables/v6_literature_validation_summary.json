@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-12-05T12:21:22.399842+00:00",
-  "baseline_classification": "Harmonized analytical baselines representing seven literature paradigms",
+  "generated_at_utc": "2026-12-08T04:46:03.625982+00:00",
+  "baseline_classification": "Harmonized analytical baselines representing seven literature paradigms plus three conventional ML comparators",
   "models": {
     "ours_coupled": {
-      "label": "Ours (Coupled Urban-Energy-Transport)",
-      "reference": "This study (V5 coupled 3D-morphology + dynamic road-clearance hazard integral, tau_c=24h, M_surge=4.0)",
-      "macro_equation": "Dynamic road-clearance hazard integral: S_struct(t) = exp(-int_0^t h_crew(u)*A_road(u) du), A_road(u)=1-rb*exp(-u/24), h_crew ramps 0->1/tau_s on [0,24h] then surges to 4/tau_s",
+      "label": "CUET (This study)",
+      "reference": "This study (Coastal Urban-Energy-Transport coupled model with dynamic access-gated restoration, tau_c=24h, M_surge=4.0)",
+      "macro_equation": "Dynamic access-gated restoration model: S_struct(t) = exp(-int_0^t h_crew(u)*A_road(u) du), A_road(u)=1-rb*exp(-u/24), h_crew ramps 0->1/tau_s on [0,24h] then surges to 4/tau_s",
       "spatial_intensive_equation": "Coupled intensive outage risk (3D wind-shadow sheltering x radiality x OSM road-blockage impedance): (abs_power_loss_d0 / (1 + far_proxy)) * (1 - 0.5*k2_mesh_density_idx) * (1 + 0.5*road_blockage_d0_pct/100)"
     },
     "L1_hazus": {
@@ -49,6 +49,24 @@
       "reference": "Reed et al. (2009) IEEE Syst. J. / Kwasinski (2016) (classic multi-hazard independent single-rate exponential restoration without road-clearance ramp or crew surge)",
       "macro_equation": "Single-rate exponential: 1 - exp(-t / tau_road_free_mean)",
       "spatial_intensive_equation": "Independent multi-hazard fragility: (mean_l3_gust_ms/30)^2 + mean_l3_water_depth_m"
+    },
+    "M1_ridge": {
+      "label": "M1: Ridge Regression (Linear ML)",
+      "reference": "Standardized L2-regularized linear ML baseline (scikit-learn Ridge, alpha=10.0; out-of-fold 5-fold CV on spatial benchmarks, LOEO on macro restoration)",
+      "macro_equation": "Out-of-event Ridge regression predicting log(tau_eff) -> 1 - exp(-t / tau_hat)",
+      "spatial_intensive_equation": "5-fold out-of-fold Ridge regression on 9 standardized spatial features (zero leakage)"
+    },
+    "M2_rf": {
+      "label": "M2: Random Forest (Bagged Trees)",
+      "reference": "Random Forest Regressor (scikit-learn, 100 trees, max_depth=4; out-of-fold 5-fold CV on spatial benchmarks, LOEO on macro restoration)",
+      "macro_equation": "Out-of-event Random Forest predicting log(tau_eff) -> 1 - exp(-t / tau_hat)",
+      "spatial_intensive_equation": "5-fold out-of-fold Random Forest on 9 spatial features (zero leakage)"
+    },
+    "M3_gbdt": {
+      "label": "M3: Gradient Boosting (Boosted Trees)",
+      "reference": "Gradient Boosting Regressor (scikit-learn, 50 trees, max_depth=2, lr=0.05; out-of-fold 5-fold CV on spatial benchmarks, LOEO on macro restoration)",
+      "macro_equation": "Out-of-event Gradient Boosting predicting log(tau_eff) -> 1 - exp(-t / tau_hat)",
+      "spatial_intensive_equation": "5-fold out-of-fold Gradient Boosting on 9 spatial features (zero leakage)"
     }
   },
   "viirs_cloud_mask_audit": {
@@ -128,6 +146,27 @@
       "absolute_error": 4084.3913335768702,
       "relative_error": 0.3025475061908793,
       "predicted_t95_h": 125.0
+    },
+    "M1_ridge": {
+      "observed_households": 13500.0,
+      "predicted_households": 439.32493087613767,
+      "absolute_error": 13060.675069123863,
+      "relative_error": 0.9674574125276936,
+      "predicted_t95_h": 17.0
+    },
+    "M2_rf": {
+      "observed_households": 13500.0,
+      "predicted_households": 199.51294191729704,
+      "absolute_error": 13300.487058082703,
+      "relative_error": 0.9852212635616817,
+      "predicted_t95_h": 15.0
+    },
+    "M3_gbdt": {
+      "observed_households": 13500.0,
+      "predicted_households": 181.54127433122304,
+      "absolute_error": 13318.458725668777,
+      "relative_error": 0.9865524981976872,
+      "predicted_t95_h": 14.0
     }
   },
   "benchmark_2a_hk_legco_villages": {
@@ -182,6 +221,21 @@
         "roc_auc": 0.2777777777777778,
         "recall_top_20pct": 0.0,
         "spearman_rho": -0.3899466434089963
+      },
+      "M1_ridge": {
+        "roc_auc": 0.8472222222222222,
+        "recall_top_20pct": 0.5,
+        "spearman_rho": 0.5240292431931621
+      },
+      "M2_rf": {
+        "roc_auc": 0.6666666666666666,
+        "recall_top_20pct": 0.3333333333333333,
+        "spearman_rho": 0.2632447371909312
+      },
+      "M3_gbdt": {
+        "roc_auc": 0.5555555555555556,
+        "recall_top_20pct": 0.3333333333333333,
+        "spearman_rho": 0.07134670447230847
       }
     }
   },
@@ -231,6 +285,21 @@
         "roc_auc": 0.7129629629629629,
         "recall_top_20pct": 0.3333333333333333,
         "spearman_rho": 0.30892679760706426
+      },
+      "M1_ridge": {
+        "roc_auc": 0.8888888888888888,
+        "recall_top_20pct": 0.5555555555555556,
+        "spearman_rho": 0.325309279298348
+      },
+      "M2_rf": {
+        "roc_auc": 0.8194444444444444,
+        "recall_top_20pct": 0.5555555555555556,
+        "spearman_rho": 0.11601471728317242
+      },
+      "M3_gbdt": {
+        "roc_auc": 0.6620370370370371,
+        "recall_top_20pct": 0.4444444444444444,
+        "spearman_rho": -0.0036835525066827002
       }
     }
   },
@@ -281,6 +350,21 @@
           "restoration_curve_rmse_1h": 0.06776734325988956,
           "t95_absolute_error_h": 7.100000000000001,
           "predicted_t95_h": 16.0
+        },
+        "M1_ridge": {
+          "restoration_curve_rmse_1h": 0.06550772141380842,
+          "t95_absolute_error_h": 5.100000000000001,
+          "predicted_t95_h": 18.0
+        },
+        "M2_rf": {
+          "restoration_curve_rmse_1h": 0.07085004564662392,
+          "t95_absolute_error_h": 9.100000000000001,
+          "predicted_t95_h": 14.0
+        },
+        "M3_gbdt": {
+          "restoration_curve_rmse_1h": 0.06982871205003591,
+          "t95_absolute_error_h": 8.100000000000001,
+          "predicted_t95_h": 15.0
         }
       }
     },
@@ -330,6 +414,21 @@
           "restoration_curve_rmse_1h": 0.18414837077791626,
           "t95_absolute_error_h": 60.91666666666667,
           "predicted_t95_h": 40.0
+        },
+        "M1_ridge": {
+          "restoration_curve_rmse_1h": 0.1753323771714749,
+          "t95_absolute_error_h": 58.91666666666667,
+          "predicted_t95_h": 42.0
+        },
+        "M2_rf": {
+          "restoration_curve_rmse_1h": 0.19014704088426834,
+          "t95_absolute_error_h": 62.91666666666667,
+          "predicted_t95_h": 38.0
+        },
+        "M3_gbdt": {
+          "restoration_curve_rmse_1h": 0.18839721356566264,
+          "t95_absolute_error_h": 61.91666666666667,
+          "predicted_t95_h": 39.0
         }
       }
     }
