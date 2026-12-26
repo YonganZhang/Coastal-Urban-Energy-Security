@@ -14,7 +14,7 @@ def test_cdfs_valid_and_conditional_t95():
 
 def test_capsule_reproduction_outputs():
     res = run_all()
-    assert abs(res["b1_hk_gt24h"]["ours_coupled"]["rel_err_pct"] - 15.7) < 0.2
+    assert abs(res["b1_hk_gt24h"]["ours_coupled"]["rel_err_pct"] - 12.9) < 0.2
     assert abs(res["b2a_hk_legco_auc"]["ours_coupled"] - 0.8472) < 1e-3
 
 

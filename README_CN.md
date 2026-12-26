@@ -65,7 +65,7 @@
   <sub>
     ▶ <a href="https://github.com/YonganZhang/Coastal-Urban-Energy-Security/releases/download/v1.0.0/coastal-energy-ep1.mp4"><b>上集 · 双城物理断层与三阶段耦合架构（1080p MP4，9 分 27 秒）</b></a>
     &nbsp;·&nbsp;
-    ▶ <a href="https://github.com/YonganZhang/Coastal-Urban-Energy-Security/releases/download/v1.0.0/coastal-energy-ep2.mp4"><b>下集 · 八模型实测基准验证与 51 单元归因（1080p MP4，22 分 18 秒）</b></a>
+    ▶ <a href="https://github.com/YonganZhang/Coastal-Urban-Energy-Security/releases/download/v1.0.0/coastal-energy-ep2.mp4"><b>下集 · 十一模型实测基准验证与 51 单元归因（1080p MP4，22 分 18 秒）</b></a>
     &nbsp;·&nbsp;
     🌐 <a href="https://yonganzhang.github.io/Coastal-Urban-Energy-Security/"><b>打开中英双语交互官网</b></a>
   </sub>
@@ -76,14 +76,14 @@
 ## 外部风暴实测验证榜单（8 类模型 × 5 项实测基准）
 
 <p align="center">
-  <img src="assets/results_animated.svg" alt="八模型五基准外部风暴实测对比动态图" width="100%"/>
+  <img src="assets/results_animated.svg" alt="十一模型五基准外部风暴实测对比动态图" width="100%"/>
 </p>
 
-基于超强台风**“山竹”**（香港天文台 HKO 与香港立法会跨日断电村落官方记录）及温带风暴**“尤妮斯”**（英国电网 UKPN IIS 大伦敦 333 个故障阶段与全网 2,333 个 <i>T</i> ≥ 24 h 长尾阶段）权威实测数据盲测对比。**本文耦合模型在 5 项实测基准中的 4 项位居机理工程模型第 1 名**（粗体表示机理模型第 1 名）：
+基于超强台风**“山竹”**（香港天文台 HKO 与香港立法会跨日断电村落官方记录）及温带风暴**“尤妮斯”**（英国电网 UKPN IIS 大伦敦 333 个故障阶段与全网 2,333 个 <i>T</i> ≥ 24 h 长尾阶段）权威实测数据盲测对比。**本文耦合模型在 全部 5/5 项实测基准位居机理工程模型第 1 名**（粗体表示机理模型第 1 名）：
 
 | 模型范式 | 模型类别 | B1 香港 &gt;24h 误差 ↓ | B2a 香港立法会 AUC ↑ | B2b 大伦敦 UKPN AUC ↑ | B3 伦敦 1h RMSE ↓ (<i>T</i><sub>95</sub>) | B3 长尾 RMSE ↓ (<i>T</i><sub>95</sub>) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **本文耦合模型 (Coupled)** | **物理耦合** | **15.7%** | **0.8472** | **0.8148** | 0.0735 (13 h) | **0.1085 (110 h)** |
+| **CUET (本文耦合模型)** | **物理耦合** | **12.9%** | **0.8472** | **0.8148** | **0.0512 (21 h)** | **0.0256 (93 h)** |
 | L1 FEMA HAZUS-MH | 机理基线 | 19.0% | 0.3194 | 0.7685 | 0.3562 (44 h) | 0.1357 (48 h) |
 | L2 Panteli &amp; Mancarella | 机理基线 | 36.7% | 0.7639 | 0.8102 | 0.1088 (18 h) | 0.1841 (40 h) |
 | L3 Ouyang &amp; Dueñas-Osorio | 机理基线 | 30.9% | 0.8194 | 0.7269 | 0.0750 (12 h) | 0.3259 (295 h) |

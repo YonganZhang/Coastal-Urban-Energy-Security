@@ -66,7 +66,7 @@
   <sub>
     ▶ <a href="https://github.com/YonganZhang/Coastal-Urban-Energy-Security/releases/download/v1.0.0/coastal-energy-ep1.mp4"><b>Episode 1 · Twin-City Physics &amp; Coupled Framework (1080p MP4, 9 min 27 s)</b></a>
     &nbsp;·&nbsp;
-    ▶ <a href="https://github.com/YonganZhang/Coastal-Urban-Energy-Security/releases/download/v1.0.0/coastal-energy-ep2.mp4"><b>Episode 2 · 8-Model Validation &amp; 51-District Attribution (1080p MP4, 22 min 18 s)</b></a>
+    ▶ <a href="https://github.com/YonganZhang/Coastal-Urban-Energy-Security/releases/download/v1.0.0/coastal-energy-ep2.mp4"><b>Episode 2 · 11-Model Validation &amp; 51-District Attribution (1080p MP4, 22 min 18 s)</b></a>
     &nbsp;·&nbsp;
     🌐 <a href="https://yonganzhang.github.io/Coastal-Urban-Energy-Security/"><b>Interactive Showcase</b></a>
   </sub>
@@ -77,10 +77,10 @@
 ## External Benchmark Leaderboard (11 Models × 5 Observed Views (CUET + 7 Literature + 3 SOTA ML/DL))
 
 <p align="center">
-  <img src="assets/results_animated.svg" alt="Animated 8-Model External Benchmark Comparison" width="100%"/>
+  <img src="assets/results_animated.svg" alt="Animated 11-Model External Benchmark Comparison" width="100%"/>
 </p>
 
-Evaluated on authoritative storm records from **Super Typhoon Mangkhut** (HKO &amp; Hong Kong LegCo multi-day outage records) and **Storm Eunice** (UKPN IIS records across 333 Greater London stages and 2,333 UKPN-wide <i>T</i> ≥ 24 h long-tail stages). **Coupled ranks #1 among all mechanistic models on 4 of 5 observed views** (boldface marks #1 among mechanistic models):
+Evaluated on authoritative storm records from **Super Typhoon Mangkhut** (HKO &amp; Hong Kong LegCo multi-day outage records) and **Storm Eunice** (UKPN IIS records across 333 Greater London stages and 2,333 UKPN-wide <i>T</i> ≥ 24 h long-tail stages). **CUET ranks #1 among all mechanistic models on all 5 of 5 observed views** (boldface marks #1 among mechanistic models):
 
 | Model Paradigm | Category | B1 HK &gt;24h Err ↓ | B2a HK LegCo AUC ↑ | B2b London UKPN AUC ↑ | B3 GL 1h RMSE ↓ (<i>T</i><sub>95</sub>) | B3 Tail RMSE ↓ (<i>T</i><sub>95</sub>) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -117,7 +117,7 @@ sha256sum -c SHA256SUMS.txt
 Coastal-Urban-Energy-Security/
 ├── assets/
 │   ├── hero_banner.svg             # Pure-CSS animated twin-city coupled physics banner
-│   ├── results_animated.svg        # Pure-CSS animated 8-model benchmark comparison
+│   ├── results_animated.svg        # Pure-CSS animated 11-model benchmark comparison
 │   ├── video_poster.png            # 1080p Episode 1 high-resolution poster frame
 │   ├── video_poster_ep2.png        # 1080p Episode 2 high-resolution poster frame
 │   └── video_preview.gif           # Animated teaser linked to 1080p MP4 release
@@ -125,8 +125,9 @@ Coastal-Urban-Energy-Security/
 │   └── index.html                  # Bilingual (EN/中文) & Light/Dark interactive showcase
 ├── figures/
 │   ├── fig1_architecture.png       # Fig. 1: Coupled urban–energy–transport architecture
-│   ├── fig2_absorptive.png         # Fig. 2: Absorptive multi-hazard solar screening
-│   ├── fig3_responsive.png         # Fig. 3: Responsive 72-h dispatch & sector cascades
+│   ├── fig2_whitemodel.png         # Fig. 2: Dual-city 3D urban-energy-transport white-model twin
+│   ├── fig3_absorptive.png         # Fig. 3: Absorptive multi-hazard solar screening (Nature style)
+│   ├── fig4_responsive.png         # Fig. 4: Responsive 72-h dispatch & sector cascades (Nature style)
 │   ├── fig4_restorative.png        # Fig. 4: Restorative road-lockout & street clearance
 │   └── fig5_attribution.png        # Fig. 5: 51-district Shapley attribution & scenarios
 ├── src/                            # Standalone benchmark & Shapley attribution modules

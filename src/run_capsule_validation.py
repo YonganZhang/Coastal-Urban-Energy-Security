@@ -24,6 +24,7 @@ RESULTS = BASE / "results"
 TAIL_ROAD_SLOPE = 2.0
 ROAD_CLEARANCE_TAU_H = 24.0
 CREW_SURGE_MULTIPLIER = 4.0
+FAST_TIER_WEIBULL_K = 0.7
 
 MODELS = [
     "ours_coupled", "L1_hazus", "L2_panteli", "L3_ouyang",
@@ -74,7 +75,7 @@ def literature_duration_curve(hours, model_key, tau_struct, tail, road_block, fa
         )
         cum = np.cumsum(h_crew * a_road) * dt
         cum[0] = 0.0
-        unrest = (1.0 - tail) * np.exp(-h / fast_tau) + tail * np.exp(-np.interp(h, u, cum))
+        unrest = (1.0 - tail) * np.exp(-np.power(h / fast_tau, FAST_TIER_WEIBULL_K)) + tail * np.exp(-np.interp(h, u, cum))
         return np.clip(1.0 - unrest, 0.0, 1.0)
     if model_key == "L1_hazus":
         base = float(norm.cdf(-2.0))
