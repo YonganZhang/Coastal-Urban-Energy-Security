@@ -2,7 +2,7 @@
   <b>English</b> &nbsp;|&nbsp; <a href="README_CN.md">简体中文</a>
 </p>
 
-<h1 align="center">Urban Morphology and Transport Accessibility Govern Coastal Metropolitan Energy Security under Compound Climate Extremes</h1>
+<h1 align="center">Urban spatial structure governs coastal metropolitan energy security under natural hazards: Evidence from Hong Kong and Greater London</h1>
 
 <p align="center">
   <b>Physics-Conserving Coupled Urban–Energy–Transport Resilience Framework Across Hong Kong and Greater London</b>
@@ -28,13 +28,13 @@
   <a href="https://yonganzhang.github.io/Coastal-Urban-Energy-Security/"><img src="https://img.shields.io/badge/Interactive_Website-EN_%2F_%E4%B8%AD%E6%96%87-0F766E?style=flat-square&logo=googlechrome&logoColor=white" alt="Interactive Showcase"/></a>
   <a href="https://yonganzhang.github.io/"><img src="https://img.shields.io/badge/Author_Homepage-yonganzhang.github.io-1D1D1F?style=flat-square&logo=homepage&logoColor=white" alt="Author Homepage"/></a>
   <img src="https://img.shields.io/badge/Journal-Applied_Energy-1D4ED8?style=flat-square" alt="Applied Energy"/>
-  <a href="#quick-reproduction-3-steps"><img src="https://img.shields.io/badge/Compute_Capsule-Code_Ocean_Ready-1F2937?style=flat-square" alt="Code Ocean"/></a>
+
   <img src="https://img.shields.io/badge/Python-3.10+-2563EB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"/>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-B91C1C?style=flat-square" alt="MIT License"/></a>
 </p>
 
 <p align="center">
-  <b>341,625 3D Buildings</b> &nbsp;·&nbsp; <b>85,427 OSM Road Edges</b> &nbsp;·&nbsp; <b>51 Districts</b> &nbsp;·&nbsp; <b>8 Models × 5 Observed Benchmarks</b> &nbsp;·&nbsp; <b>2× 1080p Research Films</b>
+  <b>341,625 3D Buildings</b> &nbsp;·&nbsp; <b>85,427 OSM Road Edges</b> &nbsp;·&nbsp; <b>51 Districts</b> &nbsp;·&nbsp; <b>11 Models × 5 Observed Benchmarks</b> &nbsp;·&nbsp; <b>2× 1080p Research Films</b>
 </p>
 
 <p align="center">
@@ -43,18 +43,70 @@
 
 ---
 
-## Core Scientific Findings
+## Quick start
 
-| Resilience Stage | Steep High-Density · Hong Kong (18 Districts) | Flat Estuarine · Greater London (33 Boroughs) |
-| :--- | :--- | :--- |
-| **1. Absorptive**<br/>*Pre-Screened Solar* | **99.37%** fixed-budget PV capacity retained (`17.51%` wind loss on 3D-sheltered central roofs vs. `40.8%` on exposed upland reservoirs) | **97.93%** fixed-budget PV capacity retained (`80.0%` of riverside power hubs exposed above `0.50 m` estuarine surge threshold) |
-| **2. Responsive**<br/>*72-h Storm Continuity* | **8 h deep storage + *k* = 2** dual-feeder switching required (**94%** critical-load continuity vs. `53%` at `4 h`; **10.58B USD** coupled loss, `2.42×`) | **4 h storage** sufficient (**88%** continuity; `100%` with `8 h + k = 2`; **17.73B USD** coupled loss, `2.10×`) |
-| **3. Restorative**<br/>*Street Clearance &amp; Recovery* | **10-yr** storm triggers road-lockout stalls; dynamic clearance + *k* = 2 cuts 100-yr corridor <i>T</i><sub>95</sub> from `86.3 d` to `33.4 d` (**52.9 d saved**) | **50-yr** storm triggers road-lockout stalls; dynamic clearance + *k* = 2 cuts corridor <i>T</i><sub>95</sub> from `≥ 90.0 d` to `26.9 d` (**≥ 63.1 d saved**) |
+Run from a checkout with Python 3.10. After installation, the checks are offline.
 
-- **Cross-sector cascade amplification**: Nine-sector dynamic inoperability cascades increase indirect storm losses by **110% to 142%** (decoupled grid-only baselines omit **52.4% to 58.7%** of coupled economic losses), while *k* = 2 dual-feeder switching cuts unserved energy (**EENS**) by **18.08% to 20.59%** across all six distribution operator territories.
-- **51-district Shapley variance attribution**: Matched-endpoint decomposition (2,000 bootstraps, R² = `0.675–0.864`) confirms statistically significant structural divergence between the two urban archetypes across responsive (<i>p</i><sub>int</sub> = `0.0096`) and restorative (<i>p</i><sub>int</sub> = `0.0088`) stages, anchoring self-financing dual-use solar investments (**BCR = 0.95–1.10**).
+```bash
+python3 -m pip install -r requirements.txt
+sha256sum -c SHA256SUMS.txt
+python3 src/run_capsule_validation.py
+python3 -m pytest -q
+```
 
----
+The [reproduction guide](REPRODUCE.md) covers the Docker image, numerical checks and external inputs. The [data card](DATA_CARD.md) records units, provenance and reuse terms. The [CUET core](src/cuet_core/) contains the simulation source. The default command verifies frozen Tables 3, 7, 8 and S1–S19, then writes [the local output](#verification-output).
+
+## 11 Models × 5 Observed Benchmarks
+
+Table 3 uses five views of storm observations. The count error is absolute relative error for Hong Kong interruptions lasting over 24 h. Spatial scores are ROC AUC. The last two columns are customer-weighted restoration curve RMSE on hourly grids. **CUET (0.0512)** has the lowest Greater London RMSE. Italics mark the two views led by L5.
+
+| Model | HK count error ↓ | HK AUC ↑ | London AUC ↑ | Greater London RMSE ↓ | UKPN ≥24 h RMSE ↓ |
+|---|---:|---:|---:|---:|---:|
+| **CUET** | 12.90% | **0.8472** | 0.8148 | **0.0512** | **0.0256** |
+| L1 HAZUS | 18.98% | 0.3194 | 0.7685 | 0.3562 | 0.1357 |
+| L2 Panteli | 36.70% | 0.7639 | 0.8102 | 0.1088 | 0.1841 |
+| L3 Ouyang | 30.92% | 0.8194 | 0.7269 | 0.0750 | 0.3259 |
+| L4 Xu | 34.64% | 0.3472 | 0.6759 | 0.0753 | 0.3249 |
+| *L5 Nateghi* | *3.85%* | 0.7500 | *0.9722* | 0.0651 | 0.0805 |
+| L6 Ma | 34.66% | 0.5000 | 0.7778 | 0.0797 | 0.3298 |
+| L7 Reed | 30.25% | 0.2778 | 0.7130 | 0.0678 | 0.1841 |
+| D1 HistGradientBoosting | 98.47% | 0.7778 | 0.6759 | 0.0723 | 0.1923 |
+| D2 FT-Transformer | 98.67% | 0.5972 | 0.3750 | 0.0831 | 0.2050 |
+| D3 GAT / temporal Transformer | 99.93% | 0.7361 | 0.5069 | 0.1604 | 0.2733 |
+
+The [benchmark file](tables/v6_literature_validation_benchmark.csv) contains 132 rows. The check recomputes the coupled model and seven analytical baselines and verifies the stored D1–D3 metrics against the [summary](tables/v6_literature_validation_summary.json). The five views share underlying observations.
+
+## Verification output
+
+`results/capsule_reproduction_summary.json` contains the numerical results. Table 7 covers 18 Hong Kong districts and 33 London units, nine block-Shapley estimates, three interaction tests and 153 leave-one-unit-out fits. Table 8 covers 80 dispatch cases, 144 annual pricing cases and 220 conditional records. [Source data](tables/) and [tests](tests/) are included.
+
+## SI verification map
+
+Every row runs through [run_capsule_validation.py](src/run_capsule_validation.py). The last column links to the numerical check. Additional reference values for S7–S11 and S14 are in [si_reference.json](tables/si_reference.json).
+
+| SI table | Inputs in this repository | Verification script and check |
+|---|---|---|
+| S1 | [validation_station_replay.csv](tables/validation_station_replay.csv)<br>[validation_scored.csv](tables/validation_scored.csv)<br>[grid_exposure.csv](tables/grid_exposure.csv)<br>[2018_Mangkhut.npz](tables/2018_Mangkhut.npz)<br>[cell-centroids.npz](tables/cell-centroids.npz) | [verify_si.py](src/verify_si.py) · `physical` · Quarry Bay and H08 errors, correlations and centroid order |
+| S2 | [historical_events_10_validation.csv](tables/historical_events_10_validation.csv)<br>[exp1_direct_10events_energy_security.csv](tables/exp1_direct_10events_energy_security.csv)<br>[historical_energy_rank_diagnostics.csv](tables/historical_energy_rank_diagnostics.csv) | [verify_si.py](src/verify_si.py) · `physical` · Spearman and Kendall statistics for both subsets |
+| S3 | [v5_exp2_coupled_72h_factorial_dispatch.csv](tables/v5_exp2_coupled_72h_factorial_dispatch.csv)<br>[v5_parameter_registry.csv](tables/v5_parameter_registry.csv) | [verify_si.py](src/verify_si.py) · `physical` · Annual control and daily critical load |
+| S4 | [v5_exp6_mc_draws.csv](tables/v5_exp6_mc_draws.csv)<br>[v5_parameter_registry.csv](tables/v5_parameter_registry.csv) | [verify_si.py](src/verify_si.py) · `uncertainty` · Regenerate 15 Latin hypercube columns |
+| S5 | [v5_exp6_mc_draws.csv](tables/v5_exp6_mc_draws.csv) | [verify_si.py](src/verify_si.py) · `uncertainty` · Four groups of 500 paired draws and savings quantiles |
+| S6 | [v5_exp3_operator_topology_k2.csv](tables/v5_exp3_operator_topology_k2.csv) | [verify_si.py](src/verify_si.py) · `uncertainty` · District weighting and frozen 1,000-permutation summaries |
+| S7 | [v5_parameter_registry.csv](tables/v5_parameter_registry.csv) | [verify_si.py](src/verify_si.py) · `sectors` · 54 sector inputs and two GDP proxies |
+| S8 | [v5_parameter_registry.csv](tables/v5_parameter_registry.csv) | [verify_si.py](src/verify_si.py) · `sectors` · Hong Kong 9 × 9 coefficients |
+| S9 | [v5_parameter_registry.csv](tables/v5_parameter_registry.csv) | [verify_si.py](src/verify_si.py) · `sectors` · Greater London 9 × 9 coefficients |
+| S10 | [v5_exp0_historical_calibration_loocv.csv](tables/v5_exp0_historical_calibration_loocv.csv) | [verify_si.py](src/verify_si.py) · `benchmarks` · Nine archive records and holdout IDs |
+| S11 | [v6_literature_validation_benchmark.csv](tables/v6_literature_validation_benchmark.csv)<br>[v6_literature_validation_summary.json](tables/v6_literature_validation_summary.json) | [verify_si.py](src/verify_si.py) · `benchmarks` · 11 count estimates and restoration times |
+| S12 | [v5_51districts_morphology_transport_attribution.csv](tables/v5_51districts_morphology_transport_attribution.csv)<br>[legco_mangkhut_village_durations.json](tables/legco_mangkhut_village_durations.json) | [verify_si.py](src/verify_si.py) · `benchmarks` · Four component variants over 72 pairs |
+| S13 | [v5_51districts_morphology_transport_attribution.csv](tables/v5_51districts_morphology_transport_attribution.csv)<br>[v6_matched_attribution_summary.json](tables/v6_matched_attribution_summary.json)<br>[v6_matched_attribution.csv](tables/v6_matched_attribution.csv) | [verify_si.py](src/verify_si.py) · `benchmarks` · 153 omissions and significance counts |
+| S14 | [v4_exp1_pv_hazard_screening_hk_london.csv](tables/v4_exp1_pv_hazard_screening_hk_london.csv)<br>[v5_exp1_coastal_pv_physics_siting.csv](tables/v5_exp1_coastal_pv_physics_siting.csv) | [verify_si.py](src/verify_si.py) · `sites_and_phase` · Ten names, types and coordinates |
+| S15 | [v4_exp3_restorative_phase_diagram_hk_london.csv](tables/v4_exp3_restorative_phase_diagram_hk_london.csv)<br>[v4_exp3_resilience_capacities_decomposition.csv](tables/v4_exp3_resilience_capacities_decomposition.csv) | [verify_si.py](src/verify_si.py) · `sites_and_phase` · Seismic trajectory and ward indices |
+| S16 | [v5_exp2_coupled_72h_summary.csv](tables/v5_exp2_coupled_72h_summary.csv)<br>[v5_exp2_coupled_72h_factorial_dispatch.csv](tables/v5_exp2_coupled_72h_factorial_dispatch.csv) | [verify_si.py](src/verify_si.py) · `ledger` · P0–P2 conditional and weighted EENS |
+| S17 | [v5_exp2_coupled_72h_summary.csv](tables/v5_exp2_coupled_72h_summary.csv)<br>[v5_exp5_techno_economics_pareto.csv](tables/v5_exp5_techno_economics_pareto.csv) | [verify_si.py](src/verify_si.py) · `ledger` · Integrated annual index and 20-year BCR |
+| S18 | [v5_exp2_coupled_72h_summary.csv](tables/v5_exp2_coupled_72h_summary.csv)<br>[v5_exp5_techno_economics_pareto.csv](tables/v5_exp5_techno_economics_pareto.csv)<br>[v5_exp5_conditional_incremental_bcr.csv](tables/v5_exp5_conditional_incremental_bcr.csv) | [verify_si.py](src/verify_si.py) · `ledger` · PV damage and availability, with Table 8 valuation checks |
+| S19 | [v5_exp5_techno_economics_pareto.csv](tables/v5_exp5_techno_economics_pareto.csv) | [verify_si.py](src/verify_si.py) · `ledger` · P6 cost less solar revenue |
+
+For the linked checks see [Table 3](src/build_v6_literature_baselines_validation.py), [Table 7](src/build_v6_matched_attribution.py), and [Table 8](src/verify_economics.py). The six [figure files](figures/) are mirrored in [the website gallery](docs/figures/).
 
 ## 1080p Research Explanatory Films
 
@@ -72,85 +124,13 @@
   </sub>
 </p>
 
----
-
-## External Benchmark Leaderboard (11 Models × 5 Observed Views (CUET + 7 Literature + 3 SOTA ML/DL))
-
-<p align="center">
-  <img src="assets/results_animated.svg" alt="Animated 11-Model External Benchmark Comparison" width="100%"/>
-</p>
-
-Evaluated on authoritative storm records from **Super Typhoon Mangkhut** (HKO &amp; Hong Kong LegCo multi-day outage records) and **Storm Eunice** (UKPN IIS records across 333 Greater London stages and 2,333 UKPN-wide <i>T</i> ≥ 24 h long-tail stages). **CUET ranks #1 among all mechanistic models on all 5 of 5 observed views** (boldface marks #1 among mechanistic models):
-
-| Model Paradigm | Category | B1 HK &gt;24h Err ↓ | B2a HK LegCo AUC ↑ | B2b London UKPN AUC ↑ | B3 GL 1h RMSE ↓ (<i>T</i><sub>95</sub>) | B3 Tail RMSE ↓ (<i>T</i><sub>95</sub>) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **CUET (This study)** | **Coupled Physics** | **12.9%** | **0.8472** | **0.8148** | 0.0512 (21 h) | **0.0256 (93 h)** |
-| L1 FEMA HAZUS-MH | Mechanistic | 19.0% | 0.3194 | 0.7685 | 0.3562 (44 h) | 0.1357 (48 h) |
-| L2 Panteli &amp; Mancarella | Mechanistic | 36.7% | 0.7639 | 0.8102 | 0.1088 (18 h) | 0.1841 (40 h) |
-| L3 Ouyang &amp; Dueñas-Osorio | Mechanistic | 30.9% | 0.8194 | 0.7269 | 0.0750 (12 h) | 0.3259 (295 h) |
-| L4 Xu et al. (2025) | Mechanistic | 34.6% | 0.3472 | 0.6759 | 0.0753 (12 h) | 0.3249 (295 h) |
-| L6 Ma et al. (Microgrid) | Mechanistic | 34.7% | 0.5000 | 0.7778 | 0.0797 (12 h) | 0.3298 (296 h) |
-| L7 Reed et al. (Exp) | Mechanistic | 30.3% | 0.2778 | 0.7130 | **0.0678 (16 h)** | 0.1841 (40 h) |
-| L5 Nateghi et al. | Statistical / ML | 3.9% | 0.7500 | 0.9722 | 0.0651 (16 h) | 0.0805 (76 h) |
-
----
-
-## Quick Reproduction (3 Steps)
-
-```bash
-# 1. Clone repository & install pinned scientific Python environment
-git clone https://github.com/YonganZhang/Coastal-Urban-Energy-Security.git
-cd Coastal-Urban-Energy-Security && pip install -r requirements.txt
-
-# 2. Run deterministic benchmark & 51-district Shapley verification suite
-PYTHONPATH=src pytest -v tests/test_capsule_validation.py
-
-# 3. Verify cryptographic SHA-256 checksums across all tables & figures
-sha256sum -c SHA256SUMS.txt
-```
-
-<details>
-<summary><b>Repository Directory Structure (Click to expand)</b></summary>
-<br/>
-
-```text
-Coastal-Urban-Energy-Security/
-├── assets/
-│   ├── hero_banner.svg             # Pure-CSS animated twin-city coupled physics banner
-│   ├── results_animated.svg        # Pure-CSS animated 11-model benchmark comparison
-│   ├── video_poster.png            # 1080p Episode 1 high-resolution poster frame
-│   ├── video_poster_ep2.png        # 1080p Episode 2 high-resolution poster frame
-│   └── video_preview.gif           # Animated teaser linked to 1080p MP4 release
-├── docs/
-│   └── index.html                  # Bilingual (EN/中文) & Light/Dark interactive showcase
-├── figures/
-│   ├── fig1_architecture.png       # Fig. 1: Coupled urban–energy–transport architecture
-│   ├── fig2_whitemodel.png         # Fig. 2: Dual-city 3D urban-energy-transport white-model twin
-│   ├── fig3_absorptive.png         # Fig. 3: Absorptive multi-hazard solar screening (Nature style)
-│   ├── fig4_responsive.png         # Fig. 4: Responsive 72-h dispatch & sector cascades (Nature style)
-│   ├── fig4_restorative.png        # Fig. 4: Restorative road-lockout & street clearance
-│   └── fig5_attribution.png        # Fig. 5: 51-district Shapley attribution & scenarios
-├── src/                            # Standalone benchmark & Shapley attribution modules
-├── tables/                         # Frozen CSV & JSON benchmark and attribution outputs
-├── tests/                          # Automated pytest verification suite
-├── DATA_CARD.md                    # Data provenance, units & upstream license documentation
-├── REPRODUCE.md                    # Step-by-step reproduction guide
-├── README_CN.md                    # Chinese repository showcase (简体中文门面)
-├── LICENSE                         # MIT License
-└── SHA256SUMS.txt                  # SHA-256 integrity manifest
-```
-</details>
-
-<details open>
-<summary><b>Citation (BibTeX)</b></summary>
-<br/>
+## BibTeX
 
 ```bibtex
 @article{zhang2026coastal,
-  title   = {Urban morphology and transport accessibility govern coastal metropolitan energy security under compound climate extremes},
+  title   = {Urban spatial structure governs coastal metropolitan energy security under natural hazards: Evidence from Hong Kong and Greater London},
   author  = {Zhang, Yongan and Jiang, Yujie and Guo, Zhiling and Chen, Yuntian and Yan, Jinyue},
   journal = {Applied Energy},
   year    = {2026}
 }
 ```
-</details>

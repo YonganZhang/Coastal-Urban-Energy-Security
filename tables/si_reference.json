@@ -1,0 +1,419 @@
+{
+  "hongkong": [
+    [
+      0.0104,
+      0.0204,
+      0.0173,
+      0.019,
+      0.0227,
+      0.0178,
+      0.0172,
+      0.0204,
+      0.0179
+    ],
+    [
+      0.0148,
+      0.0105,
+      0.0148,
+      0.0163,
+      0.0195,
+      0.0152,
+      0.0147,
+      0.0175,
+      0.0154
+    ],
+    [
+      0.0128,
+      0.015,
+      0.0085,
+      0.014,
+      0.0167,
+      0.0131,
+      0.0127,
+      0.0151,
+      0.0132
+    ],
+    [
+      0.0122,
+      0.0144,
+      0.0122,
+      0.0085,
+      0.016,
+      0.0125,
+      0.0121,
+      0.0144,
+      0.0127
+    ],
+    [
+      0.0056,
+      0.0165,
+      0.0067,
+      0.0144,
+      0.011,
+      0.0057,
+      0.0149,
+      0.0073,
+      0.013
+    ],
+    [
+      0.0115,
+      0.0115,
+      0.0115,
+      0.0115,
+      0.0115,
+      0.0085,
+      0.0115,
+      0.0115,
+      0.0115
+    ],
+    [
+      0.0033,
+      0.0039,
+      0.0033,
+      0.0036,
+      0.0044,
+      0.0034,
+      0.0085,
+      0.0039,
+      0.0034
+    ],
+    [
+      0.0169,
+      0.0111,
+      0.0138,
+      0.0105,
+      0.0134,
+      0.018,
+      0.0073,
+      0.011,
+      0.01
+    ],
+    [
+      0.0065,
+      0.0076,
+      0.0065,
+      0.0071,
+      0.0085,
+      0.0067,
+      0.0064,
+      0.0077,
+      0.0085
+    ]
+  ],
+  "london": [
+    [
+      0.02,
+      0.0187,
+      0.0201,
+      0.0234,
+      0.0216,
+      0.0266,
+      0.0189,
+      0.0235,
+      0.0169
+    ],
+    [
+      0.0245,
+      0.02,
+      0.0247,
+      0.0288,
+      0.0266,
+      0.0327,
+      0.0233,
+      0.029,
+      0.0208
+    ],
+    [
+      0.027,
+      0.027,
+      0.02,
+      0.027,
+      0.027,
+      0.027,
+      0.027,
+      0.027,
+      0.027
+    ],
+    [
+      0.0222,
+      0.0209,
+      0.0224,
+      0.02,
+      0.0241,
+      0.0297,
+      0.0211,
+      0.0263,
+      0.0188
+    ],
+    [
+      0.0293,
+      0.0276,
+      0.0296,
+      0.0344,
+      0.02,
+      0.0392,
+      0.0278,
+      0.0347,
+      0.0248
+    ],
+    [
+      0.0151,
+      0.0142,
+      0.0152,
+      0.0383,
+      0.0338,
+      0.0257,
+      0.0315,
+      0.0179,
+      0.0203
+    ],
+    [
+      0.011,
+      0.0104,
+      0.0111,
+      0.0129,
+      0.0119,
+      0.0147,
+      0.02,
+      0.013,
+      0.0093
+    ],
+    [
+      0.0383,
+      0.0293,
+      0.0405,
+      0.0248,
+      0.0225,
+      0.0315,
+      0.0158,
+      0.0257,
+      0.018
+    ],
+    [
+      0.0284,
+      0.0268,
+      0.0287,
+      0.0334,
+      0.0308,
+      0.038,
+      0.027,
+      0.0336,
+      0.02
+    ]
+  ],
+  "sectors": {
+    "hongkong_FIN_output_share": 0.224,
+    "hongkong_FIN_power_dependency": 0.88,
+    "hongkong_FIN_road_dependency": 0.15,
+    "hongkong_TRD_output_share": 0.192,
+    "hongkong_TRD_power_dependency": 0.58,
+    "hongkong_TRD_road_dependency": 0.86,
+    "hongkong_EST_output_share": 0.165,
+    "hongkong_EST_power_dependency": 0.72,
+    "hongkong_EST_road_dependency": 0.35,
+    "hongkong_PUB_output_share": 0.158,
+    "hongkong_PUB_power_dependency": 0.55,
+    "hongkong_PUB_road_dependency": 0.75,
+    "hongkong_TRA_output_share": 0.072,
+    "hongkong_TRA_power_dependency": 0.7,
+    "hongkong_TRA_road_dependency": 0.96,
+    "hongkong_INF_output_share": 0.044,
+    "hongkong_INF_power_dependency": 0.94,
+    "hongkong_INF_road_dependency": 0.12,
+    "hongkong_CON_output_share": 0.043,
+    "hongkong_CON_power_dependency": 0.38,
+    "hongkong_CON_road_dependency": 0.78,
+    "hongkong_UTL_output_share": 0.018,
+    "hongkong_UTL_power_dependency": 0.96,
+    "hongkong_UTL_road_dependency": 0.38,
+    "hongkong_OTHER_output_share": 0.084,
+    "hongkong_OTHER_power_dependency": 0.52,
+    "hongkong_OTHER_road_dependency": 0.68,
+    "london_FIN_output_share": 0.112,
+    "london_FIN_power_dependency": 0.85,
+    "london_FIN_road_dependency": 0.15,
+    "london_PRO_output_share": 0.138,
+    "london_PRO_power_dependency": 0.65,
+    "london_PRO_road_dependency": 0.3,
+    "london_ICT_output_share": 0.105,
+    "london_ICT_power_dependency": 0.9,
+    "london_ICT_road_dependency": 0.1,
+    "london_TRD_output_share": 0.125,
+    "london_TRD_power_dependency": 0.55,
+    "london_TRD_road_dependency": 0.85,
+    "london_PUB_output_share": 0.165,
+    "london_PUB_power_dependency": 0.5,
+    "london_PUB_road_dependency": 0.75,
+    "london_TRA_output_share": 0.085,
+    "london_TRA_power_dependency": 0.7,
+    "london_TRA_road_dependency": 0.95,
+    "london_CON_output_share": 0.062,
+    "london_CON_power_dependency": 0.35,
+    "london_CON_road_dependency": 0.7,
+    "london_UTL_output_share": 0.048,
+    "london_UTL_power_dependency": 0.95,
+    "london_UTL_road_dependency": 0.35,
+    "london_OTHER_output_share": 0.16,
+    "london_OTHER_power_dependency": 0.4,
+    "london_OTHER_road_dependency": 0.45
+  },
+  "archive": [
+    {
+      "city": "hongkong",
+      "event_id": "HK_Mangkhut2018",
+      "event_date": "2018-09-16",
+      "wind_gust_proxy_ms": 44.86111111111111,
+      "scored_commensurate": true,
+      "official_metric": "affected_customers_lower"
+    },
+    {
+      "city": "hongkong",
+      "event_id": "HK_Hato2017",
+      "event_date": "2017-08-23",
+      "wind_gust_proxy_ms": 33.61111111111111,
+      "scored_commensurate": true,
+      "official_metric": "cml_min"
+    },
+    {
+      "city": "hongkong",
+      "event_id": "HK_Vicente2012",
+      "event_date": "2012-07-23",
+      "wind_gust_proxy_ms": 35.0,
+      "scored_commensurate": true,
+      "official_metric": "cml_min"
+    },
+    {
+      "city": "hongkong",
+      "event_id": "HK_Saola2023",
+      "event_date": "2023-09-01",
+      "wind_gust_proxy_ms": 24.993989140475527,
+      "scored_commensurate": false,
+      "official_metric": "qualitative"
+    },
+    {
+      "city": "hongkong",
+      "event_id": "HK_Rain2023",
+      "event_date": "2023-09-07",
+      "wind_gust_proxy_ms": 24.993989140475527,
+      "scored_commensurate": false,
+      "official_metric": "qualitative"
+    },
+    {
+      "city": "london",
+      "event_id": "LDN_EuniceFranklin2022",
+      "event_date": "2022-02-18",
+      "wind_gust_proxy_ms": 32.369616926988805,
+      "scored_commensurate": true,
+      "official_metric": "restored_within_24h"
+    },
+    {
+      "city": "london",
+      "event_id": "LDN_Ciaran2023",
+      "event_date": "2023-11-02",
+      "wind_gust_proxy_ms": 27.7096174639781,
+      "scored_commensurate": false,
+      "official_metric": "qualitative"
+    },
+    {
+      "city": "london",
+      "event_id": "LDN_JulyFlood2021",
+      "event_date": "2021-07-25",
+      "wind_gust_proxy_ms": 27.7096174639781,
+      "scored_commensurate": false,
+      "official_metric": "qualitative"
+    },
+    {
+      "city": "london",
+      "event_id": "LDN_GreatStorm1987",
+      "event_date": "1987-10-16",
+      "wind_gust_proxy_ms": 27.7096174639781,
+      "scored_commensurate": false,
+      "official_metric": "qualitative"
+    }
+  ],
+  "sites": [
+    {
+      "site_id": "HK_FPV_PloverCove",
+      "pv_type": "reservoir_fpv",
+      "lon": 114.253,
+      "lat": 22.463,
+      "description": "Plover Cove Reservoir (WSD FPV candidate)"
+    },
+    {
+      "site_id": "HK_FPV_HighIsland",
+      "pv_type": "reservoir_fpv",
+      "lon": 114.349,
+      "lat": 22.369,
+      "description": "High Island Reservoir (WSD FPV candidate)"
+    },
+    {
+      "site_id": "HK_FPV_TaiLamChung",
+      "pv_type": "reservoir_fpv",
+      "lon": 114.027,
+      "lat": 22.384,
+      "description": "Tai Lam Chung Reservoir (WSD FPV candidate)"
+    },
+    {
+      "site_id": "HK_RTPV_KowloonUrban",
+      "pv_type": "urban_rooftop_pv",
+      "lon": 114.17,
+      "lat": 22.315,
+      "description": "Kowloon High-Density Rooftop PV Cluster"
+    },
+    {
+      "site_id": "HK_RTPV_NewTerritoriesInd",
+      "pv_type": "industrial_rooftop_pv",
+      "lon": 114.015,
+      "lat": 22.445,
+      "description": "Yuen Long / Tuen Mun Industrial Rooftop PV"
+    },
+    {
+      "site_id": "LDN_FPV_QueenMary",
+      "pv_type": "reservoir_fpv",
+      "lon": -0.4645,
+      "lat": 51.4148,
+      "description": "Queen Mary Reservoir (Thames Water FPV candidate)"
+    },
+    {
+      "site_id": "LDN_FPV_KingGeorgeV",
+      "pv_type": "reservoir_fpv",
+      "lon": -0.0155,
+      "lat": 51.6488,
+      "description": "King George V Reservoir (Lea Valley FPV candidate)"
+    },
+    {
+      "site_id": "LDN_FPV_WilliamGirling",
+      "pv_type": "reservoir_fpv",
+      "lon": -0.0205,
+      "lat": 51.6305,
+      "description": "William Girling Reservoir (Lea Valley FPV candidate)"
+    },
+    {
+      "site_id": "LDN_RTPV_CityCanary",
+      "pv_type": "urban_rooftop_pv",
+      "lon": -0.055,
+      "lat": 51.51,
+      "description": "City & Canary Wharf Commercial Rooftop PV"
+    },
+    {
+      "site_id": "LDN_RTPV_OuterResidential",
+      "pv_type": "industrial_rooftop_pv",
+      "lon": -0.28,
+      "lat": 51.535,
+      "description": "West London Park Royal / Residential Rooftop PV"
+    }
+  ],
+  "t95": {
+    "ours_coupled": 98.0,
+    "L1_hazus": 44.0,
+    "L2_panteli": 127.0,
+    "L3_ouyang": 225.0,
+    "L4_xu2025": 219.0,
+    "L5_nateghi_ml": 127.0,
+    "L6_ma_microgrid": 219.0,
+    "L7_reed_exp": 125.0,
+    "D1_xgb": 15.0,
+    "D2_ft_transformer": 14.0,
+    "D3_gat_transformer": 0.0
+  }
+}

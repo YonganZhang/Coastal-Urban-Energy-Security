@@ -19,6 +19,7 @@ from src.build_v6_matched_attribution import (
     MATCHED_ENDPOINTS, block_shapley, pooled_city_interaction_test,
 )
 from src.verify_economics import verify_economics
+from src.verify_si import verify_core, verify_si
 
 # Independently evaluated reference ranges from the frozen district matrix.
 LODO = {
@@ -74,6 +75,8 @@ def run_all(write_output=False, data=TABLES):
     out = verify_benchmarks(data, spatial)
     out["matched_attribution"] = verify_attribution(data, spatial)
     out["economics"] = verify_economics(data)
+    out["core_modules"] = verify_core()
+    out["supplement"] = verify_si(data, spatial, out)
     if write_output:
         RESULTS.mkdir(exist_ok=True)
         (RESULTS / "capsule_reproduction_summary.json").write_text(
@@ -88,3 +91,5 @@ if __name__ == "__main__":
     for endpoint, stats in result["matched_attribution"].items():
         print(endpoint, {k: v for k, v in stats["lodo"].items() if k != "by_unit"})
     print("Table 8 PASS | 20 years |", result["economics"])
+    print("SI S1–S19 PASS |", len(result["supplement"]), "tables")
+    print("CUET core PASS |", result["core_modules"], "Python files compiled")

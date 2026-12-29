@@ -71,3 +71,75 @@ def test_imports_and_offline_ukpn_reference():
     assert sum(stats["customers"].values()) == 9856
     for scope, n in (("greater_london_full", 333), ("long_tail_gt24h_all_ukpn", 2333)):
         assert stats[scope]["n_records"] == n
+
+
+def test_all_supplementary_tables(verified):
+    si = verified["supplement"]
+    assert list(si) == [f"S{i}" for i in range(1, 20)]
+    assert si["S1"]["gauge"][0] == pytest.approx(.9974806647583166)
+    assert si["S1"]["wind"][3] == pytest.approx(.6756590477177563)
+    assert si["S2"] == 12 and len(si["S3"]) == 2
+    assert si["S4"] == 15
+    assert [v["strict"] for v in si["S5"].values()] == [500]*4
+    assert len(si["S6"]) == 4 and si["S7"] == 54
+    for tab in ("S8", "S9"):
+        assert list(map(len, si[tab])) == [9]*9
+    assert (si["S10"], si["S11"], si["S12"]) == (9, 11, [61, 57, 63, 61])
+    assert list(si["S13"].values()) == [2, 50, 51]
+    assert len(si["S14"]) == 10 and si["S14"]["HK-HI"] == "HK_FPV_HighIsland"
+    assert si["S15"] == 5 and si["S16"] == 1080
+    assert si["S17"][0]-si["S17"][1] == pytest.approx(.00367529026934868)
+    assert len(si["S18"]) == 4
+    assert si["S19"] == pytest.approx([65.91588505247667, 50.40376481985098])
+
+
+def test_core_compilation_and_local_dependencies(verified):
+    import ast
+    from src.verify_si import CORE, REQUIRED
+
+    modules = {path.stem for path in CORE.glob("*.py")}
+    assert REQUIRED <= modules and len(modules) == verified["core_modules"]
+    for path in CORE.glob("*.py"):
+        for node in ast.walk(ast.parse(path.read_bytes())):
+            if isinstance(node, ast.ImportFrom) and node.level:
+                assert node.module in modules, (path, node.module)
+
+
+@pytest.mark.parametrize("section,filename,column", [
+    ("S1", "validation_station_replay", "digitized_mcd"),
+    ("S2", "historical_energy_rank_diagnostics", "pvalue"),
+    ("S4", "v5_exp6_mc_draws", "wind_fragility_median"),
+    ("S5", "v5_exp6_mc_draws", "p7_eens_mwh"),
+    ("S6", "v5_exp3_operator_topology_k2", "null_permutations"),
+    ("S7", "v5_parameter_registry", "value"),
+    ("S14", "v4_exp1_pv_hazard_screening_hk_london", "lat"),
+    ("S19", "v5_exp5_techno_economics_pareto", "net_annualized_cost_signed_usd_m"),
+])
+def test_si_detects_mutation(monkeypatch, section, filename, column):
+    from src import verify_si as si
+
+    original = si.csv
+
+    def tamper(data, name):
+        frame = original(data, name)
+        if name == filename:
+            if section == "S7":
+                frame.loc[frame.parameter_name == "hongkong_FIN_output_share", column] += .01
+            else:
+                frame[column] += 1e5
+        return frame
+
+    monkeypatch.setattr(si, "csv", tamper)
+    registry = si.csv(TABLES, "v5_parameter_registry").set_index("parameter_name").value
+    reference = si.read_json(TABLES/"si_reference.json")
+    with pytest.raises(ValueError, match=section):
+        if section in ("S1", "S2"):
+            si.physical(TABLES, registry)
+        elif section in ("S4", "S5", "S6"):
+            si.uncertainty(TABLES, registry)
+        elif section == "S7":
+            si.sectors(registry, reference)
+        elif section == "S14":
+            si.sites_and_phase(TABLES, reference)
+        else:
+            si.ledger(TABLES)
