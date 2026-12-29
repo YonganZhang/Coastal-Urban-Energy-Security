@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!pytest.ini
+!src/
+!tables/
+!tests/
+**/__pycache__/

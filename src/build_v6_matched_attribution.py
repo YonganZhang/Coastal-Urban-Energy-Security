@@ -15,10 +15,13 @@ import numpy as np
 import pandas as pd
 from scipy.stats import f as f_dist
 
-from .build_v6_external_validation import FROZEN, TABLES
+if __package__:
+    from .build_v6_external_validation import FROZEN, TABLES, RESULTS
+else:
+    from build_v6_external_validation import FROZEN, TABLES, RESULTS
 
-OUT_JSON = TABLES / "v6_matched_attribution_summary.json"
-OUT_CSV = TABLES / "v6_matched_attribution.csv"
+OUT_JSON = RESULTS / "v6_matched_attribution_summary.json"
+OUT_CSV = RESULTS / "v6_matched_attribution.csv"
 
 BLOCKS: dict[str, list[str]] = {
     "morphology": ["mean_bldg_height_m", "bldg_footprint_density_pct", "far_proxy"],
@@ -188,6 +191,7 @@ def main() -> None:
                 }
             )
 
+    RESULTS.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     with OUT_CSV.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=list(csv_rows[0].keys()))
