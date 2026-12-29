@@ -1,7 +1,11 @@
-"""Offline checks for the numerical inputs of SI Tables S1 through S19."""
+"""Offline checks for the numerical inputs of SI Tables S1 through S22."""
 import json
 from collections import Counter
 from pathlib import Path
+import sys
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import numpy as np
 import pandas as pd
@@ -275,6 +279,53 @@ def ledger(data):
     return {"S16": len(hourly), "S17": integrals, "S18": damage, "S19": shortfall}
 
 
+def indirect(data):
+    v4 = csv(data, "v4_exp2_tri_port_dynamic_response_hk_london").query(
+        "hazard=='typhoon_compound'").sort_values(["city", "level"])
+    check(list(v4.city) == ["Hong Kong"]*5+["London"]*5, "S20 cities")
+    compare(v4.level, list(range(1, 6))*2, "S20 ladder")
+    cols = [f"m{i}_indirect_usd_m" for i in range(3)]
+    compare(v4[cols], [
+        [295.83, 2915.84, 3163.72], [716.30, 3826.93, 4613.12],
+        [1977.22, 5217.06, 6926.87], [3039.94, 6483.63, 8597.22],
+        [4367.43, 7956.38, 10582.62], [1375.62, 2043.44, 2707.01],
+        [2856.98, 4276.02, 5705.65], [4467.12, 6750.32, 9089.11],
+        [6846.61, 10429.34, 14147.75], [8435.53, 12962.82, 17725.81]], "S20 losses")
+    mc = csv(data, "v5_exp6_mc_draws")
+    groups = mc.groupby(["city", "level"])
+    check(list(groups.groups) == [(c, l) for c in CITIES for l in (3, 5)], "S20 cases")
+    compare(groups.draw.nunique(), [500]*4, "S20 draw IDs")
+    compare(groups.coupled_diim_usd_m.count(), [500]*4, "S20 finite draws")
+    q = groups.coupled_diim_usd_m.quantile([.025, .5, .975]).to_numpy().reshape(4, 3)
+    compare(q, [[409.5551043551885, 784.7179208843313, 1341.1605836505416],
+                [706.9305046626154, 1368.8629686199597, 2319.738580517761],
+                [1716.0775198709216, 3046.289335882997, 4916.379952294756],
+                [2310.591810300195, 4060.80634470356, 6549.409740573991]], "S20 P7")
+    return {"v4": v4[cols].values.tolist(), "P7": q.tolist()}
+
+
+def microgrid(data, registry):
+    from src.run_cuet_minimal_demo import forward_dispatch
+    v4 = csv(data, "v4_exp6_hourly_72h_microgrid_bess_balance")
+    rows = []
+    for (city, group), g in v4[(v4.severity == "L5") & v4.city.isin(CITIES)].groupby(["city", "portfolio"]):
+        check(city == CITIES[len(rows)//4] and group.startswith(f"G{len(rows)%4}_"), "S21 portfolio")
+        compare(sorted(g.hour), np.arange(72), "S21 hours")
+        count = int((1-g.unserved_mw/g.crit_load_mw >= .85).sum())
+        energy = 100*(1-g.unserved_mw.sum()/g.crit_load_mw.sum())
+        # V4 stores 2-decimal hourly MW and separately rounded scenario summaries.
+        compare(g.lifeline_continuity_ge85pct_hours_pct, [round(100*count/72, 2)]*72, "S21 continuity")
+        compare(g.critical_load_served_pct, [energy]*72, "S21 energy", .007)
+        rows.append([count, float(g.critical_load_served_pct.iloc[0]), float(g.grid_mw.sum()),
+                     float(g.diesel_mw.sum())])
+    compare(rows, [[0, 27.48, 14211.25, 0], [12, 62.24, 14211.25, 10418.08],
+                   [38, 85.19, 16279.71, 9471.61], [68, 96.97, 19899.52, 9544.75],
+                   [0, 46.59, 18332.34, 0], [15, 71.55, 18332.34, 5271.10],
+                   [63, 94.24, 19906.24, 5953.57], [72, 99.87, 22660.59, 4221.57]], "S21 L5")
+    audit, _, _ = forward_dispatch(data, registry)
+    return {"v4": rows, "v5": audit}
+
+
 def verify_si(data, spatial, result):
     reference = read_json(data/"si_reference.json")
     registry = csv(data, "v5_parameter_registry").set_index("parameter_name", verify_integrity=True).value
@@ -284,5 +335,15 @@ def verify_si(data, spatial, result):
     out.update(benchmarks(data, reference, spatial, result))
     out.update(sites_and_phase(data, reference))
     out.update(ledger(data))
-    check(set(out) == {f"S{i}" for i in range(1, 20)}, "SI coverage")
+    out["S20"] = indirect(data)
+    out["S21"] = microgrid(data, registry)
+    from src.verify_economics import verify_replacement
+    out["S22"] = verify_replacement(data)
+    check(set(out) == {f"S{i}" for i in range(1, 23)}, "SI coverage")
     return out
+
+
+if __name__ == "__main__":
+    from src.run_capsule_validation import run_all
+    result = run_all()
+    print("SI S1–S22 PASS |", len(result["supplement"]), "tables | Table 8 storm-adjusted BCR PASS")

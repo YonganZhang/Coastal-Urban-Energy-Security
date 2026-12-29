@@ -1,14 +1,16 @@
 """Lifecycle checks in USD, MW and MWh. Annual table costs are in million USD."""
 from itertools import product
+from pathlib import Path
+import sys
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import numpy as np
 import pandas as pd
 
 
-if __package__:
-    from .build_v6_external_validation import check, near
-else:
-    from build_v6_external_validation import check, near
+from src.build_v6_external_validation import check, near
 
 
 def crf(rate):
@@ -129,3 +131,58 @@ def verify_economics(data):
         check(key not in observed, key)
         observed.add(key)
     return {"annual_rows": len(prices), "conditional_rows": len(observed), "dispatch_rows": len(base)}
+
+
+def replacement_ledger(data, rate=.05, year=0):
+    """USD million per year. Year 0 is the undiscounted single-event convention."""
+    from src.run_cuet_minimal_demo import read
+    prices = read(data, "v5_exp5_techno_economics_pareto")
+    annual = prices.query("price_scenario=='base' and discount_rate==@rate").set_index(
+        ["city", "portfolio_index"], verify_integrity=True)
+    solar = read(data, "v5_exp5_conditional_incremental_bcr").query(
+        "row_type=='p2_dual_use_break_even' and solar_climate_scenario=='observed'")
+    factors = solar.set_index("city", verify_integrity=True).solar_climate_factor
+    cases = read(data, "v5_exp2_coupled_72h_summary").query("onset_hour==14 and thermal_surge_c==0")
+    out = {}
+    for city, pid in product(("hongkong", "london"), (1, 2, 6, 7)):
+        case = cases.query("city==@city and portfolio_index==@pid").sort_values("level")
+        check(list(case.level) == [1, 2, 3, 4, 5], "S22 ladder")
+        damage = 1-case.survivable_pv_mw.to_numpy()/case.installed_pv_mw.to_numpy()
+        loss = np.trapezoid(damage[::-1], [.001, .002, .01, .02, .1])
+        row = annual.loc[city, pid]
+        pv_cost = annual.loc[(city, min(pid, 2)), "capex_usd_m"]
+        single = pv_cost * crf(rate) / (1+rate)**year
+        revenue = row.annual_bluesky_solar_value_usd_m * np.array([1., factors[city]/.65])
+        benefit = revenue + row.expected_annual_avoided_eens_mwh * .012
+        ledger = {}
+        for key, extra in (("none", 0.), ("annual", pv_cost*loss),
+                           ("L3", damage[2]*single), ("L5", damage[4]*single)):
+            bcr = benefit / (row.annualized_total_cost_usd_m + extra)
+            ledger[key] = [float(extra), *bcr.tolist()]
+        out[f"{city}_P{pid}"] = ledger
+    return out
+
+
+def verify_replacement(data):
+    """Compare with independent USD ledgers, including PV-only replacement in P6/P7."""
+    import json
+    reference = json.loads((data/"replacement_reference.json").read_text())
+    rows = replacement_ledger(data)
+    check(reference.keys() == rows.keys(), "S22 Table 8 portfolios")
+    for key, cases in reference.items():
+        required = {"none", "L5"}
+        if key.endswith(("P1", "P2")):
+            required.update(["annual", "L3"])
+        check(set(cases) == required, "S22 scenarios")
+        for name, values in cases.items():
+            check(len(values) == 3, "S22 outlay and two BCRs")
+            for number, ref in zip(rows[key][name], values):
+                near(number, ref, ("S22", key, name))
+    return {key: {k: rows[key][k] for k in cases} for key, cases in reference.items()}
+
+
+if __name__ == "__main__":
+    tables = Path(__file__).resolve().parents[1]/"tables"
+    counts = verify_economics(tables)
+    scenarios = verify_replacement(tables)
+    print("Table 8 and S22 PASS |", counts, "|", len(scenarios), "base/observed and L5 pairs")

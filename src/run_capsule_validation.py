@@ -90,6 +90,6 @@ if __name__ == "__main__":
     print("Table 7 PASS | 51 units | 9 Shapley estimates | 3 pooled tests | 153 LODO fits")
     for endpoint, stats in result["matched_attribution"].items():
         print(endpoint, {k: v for k, v in stats["lodo"].items() if k != "by_unit"})
-    print("Table 8 PASS | 20 years |", result["economics"])
-    print("SI S1–S19 PASS |", len(result["supplement"]), "tables")
+    print("Table 8 PASS | 20 years | storm-adjusted BCR |", result["economics"])
+    print("SI S1–S22 PASS |", len(result["supplement"]), "tables")
     print("CUET core PASS |", result["core_modules"], "Python files compiled")

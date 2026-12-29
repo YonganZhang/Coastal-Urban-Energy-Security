@@ -51,10 +51,13 @@ Run from a checkout with Python 3.10. After installation, the checks are offline
 python3 -m pip install -r requirements.txt
 sha256sum -c SHA256SUMS.txt
 python3 src/run_capsule_validation.py
+python3 src/run_cuet_minimal_demo.py
 python3 -m pytest -q
 ```
 
-The [reproduction guide](REPRODUCE.md) covers the Docker image, numerical checks and external inputs. The [data card](DATA_CARD.md) records units, provenance and reuse terms. The [CUET core](src/cuet_core/) contains the simulation source. The default command verifies frozen Tables 3, 7, 8 and S1–S19, then writes [the local output](#verification-output).
+The [reproduction guide](REPRODUCE.md) covers the Docker image, numerical checks and external inputs. The [data card](DATA_CARD.md) records units, provenance and reuse terms. The [CUET core](src/cuet_core/) contains the simulation source. The default command verifies frozen Tables 3, 7, 8 and S1–S22, then writes [the local output](#verification-output).
+
+The [forward demo](src/run_cuet_minimal_demo.py) runs the ten-site screen, 72-hour battery dispatch, nine-sector economic model and Storm Eunice restoration locally. It needs only NumPy, pandas and SciPy. Weather, road access, grid trajectories and calibrated parameters come from the released tables. Rebuilding raw GIS inputs requires the upstream ZEUS environment.
 
 ## 11 Models × 5 Observed Benchmarks
 
@@ -105,6 +108,9 @@ Every row runs through [run_capsule_validation.py](src/run_capsule_validation.py
 | S17 | [v5_exp2_coupled_72h_summary.csv](tables/v5_exp2_coupled_72h_summary.csv)<br>[v5_exp5_techno_economics_pareto.csv](tables/v5_exp5_techno_economics_pareto.csv) | [verify_si.py](src/verify_si.py) · `ledger` · Integrated annual index and 20-year BCR |
 | S18 | [v5_exp2_coupled_72h_summary.csv](tables/v5_exp2_coupled_72h_summary.csv)<br>[v5_exp5_techno_economics_pareto.csv](tables/v5_exp5_techno_economics_pareto.csv)<br>[v5_exp5_conditional_incremental_bcr.csv](tables/v5_exp5_conditional_incremental_bcr.csv) | [verify_si.py](src/verify_si.py) · `ledger` · PV damage and availability, with Table 8 valuation checks |
 | S19 | [v5_exp5_techno_economics_pareto.csv](tables/v5_exp5_techno_economics_pareto.csv) | [verify_si.py](src/verify_si.py) · `ledger` · P6 cost less solar revenue |
+| S20 | [V4 losses](tables/v4_exp2_tri_port_dynamic_response_hk_london.csv) · [P7 draws](tables/v5_exp6_mc_draws.csv) | [indirect](src/verify_si.py) checks ten M0/M1/M2 triples and four sets of 500-draw quantiles |
+| S21 | [V4 hourly](tables/v4_exp6_hourly_72h_microgrid_bess_balance.csv) · [V5 dispatch](tables/v5_exp2_coupled_72h_factorial_dispatch.csv) · [summary](tables/v5_exp2_coupled_72h_summary.csv) · [parameters](tables/v5_parameter_registry.csv) | [microgrid](src/verify_si.py) checks G0–G3 and [replays each reconnection path](src/run_cuet_minimal_demo.py) |
+| S22 | [damage inputs](tables/v5_exp2_coupled_72h_summary.csv) · [annual costs](tables/v5_exp5_techno_economics_pareto.csv) · [climate](tables/v5_exp5_conditional_incremental_bcr.csv) · [reference](tables/replacement_reference.json) | [verify_replacement](src/verify_economics.py) checks three PV replacement cases and Table 8 base/observed BCRs before and after one L5 storm |
 
 For the linked checks see [Table 3](src/build_v6_literature_baselines_validation.py), [Table 7](src/build_v6_matched_attribution.py), and [Table 8](src/verify_economics.py). The six [figure files](figures/) are mirrored in [the website gallery](docs/figures/).
 

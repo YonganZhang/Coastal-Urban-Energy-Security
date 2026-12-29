@@ -48,10 +48,13 @@
 python3 -m pip install -r requirements.txt
 sha256sum -c SHA256SUMS.txt
 python3 src/run_capsule_validation.py
+python3 src/run_cuet_minimal_demo.py
 python3 -m pytest -q
 ```
 
-[复现说明](REPRODUCE.md)列出上游仿真依赖与离线核验范围。[S1–S19 数据和脚本索引](README.md#si-verification-map)对应每张补充表。[数据卡](DATA_CARD.md)记录数据来源和使用条款。
+[复现说明](REPRODUCE.md)列出上游仿真依赖与离线核验范围。[S1–S22 数据和脚本索引](README.md#si-verification-map)对应每张补充表。[数据卡](DATA_CARD.md)记录数据来源和使用条款。
+
+[前向算例](src/run_cuet_minimal_demo.py) 只需 NumPy、pandas 和 SciPy，读取冻结气象、道路、馈线轨迹和校准参数，依次计算十站选址、72 小时调度、九部门经济损失和 Eunice 恢复曲线。原始 GIS 重建仍需上游 ZEUS 环境。
 
 ## 11 类模型 × 5 项实测基准
 

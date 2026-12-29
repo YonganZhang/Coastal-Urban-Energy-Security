@@ -75,7 +75,7 @@ def test_imports_and_offline_ukpn_reference():
 
 def test_all_supplementary_tables(verified):
     si = verified["supplement"]
-    assert list(si) == [f"S{i}" for i in range(1, 20)]
+    assert list(si) == [f"S{i}" for i in range(1, 23)]
     assert si["S1"]["gauge"][0] == pytest.approx(.9974806647583166)
     assert si["S1"]["wind"][3] == pytest.approx(.6756590477177563)
     assert si["S2"] == 12 and len(si["S3"]) == 2
@@ -143,3 +143,60 @@ def test_si_detects_mutation(monkeypatch, section, filename, column):
             si.sites_and_phase(TABLES, reference)
         else:
             si.ledger(TABLES)
+
+
+def test_extended_ledgers(verified):
+    si = verified["supplement"]
+    assert len(si["S20"]["v4"]) == 10
+    assert si["S20"]["P7"][-1][1] == pytest.approx(4060.80634470356)
+    assert [g[0] for g in si["S21"]["v4"]] == [0, 12, 38, 68, 0, 15, 63, 72]
+    audit = si["S21"]["v5"]
+    assert audit["path_overlaps"] == 0 and audit["mean_overlaps"] == 264
+    assert audit["cases"] * audit["paths_per_case"] == 17520
+    assert max(audit[k] for k in ("power_mw", "pv_mw", "soc_mwh")) < 1e-12
+    assert len(si["S22"]) == 8
+    assert si["S22"]["hongkong_P2"]["L5"][1:] == pytest.approx([1.0983230541042763, .9620389555924149])
+    assert round(si["S22"]["london_P6"]["L5"][1], 2) == .29
+    assert round(si["S22"]["london_P7"]["L5"][2], 2) == .29
+
+
+@pytest.mark.parametrize("section,filename,column", [
+    ("S20", "v4_exp2_tri_port_dynamic_response_hk_london", "m1_indirect_usd_m"),
+    ("S20", "v5_exp6_mc_draws", "coupled_diim_usd_m"),
+    ("S21", "v4_exp6_hourly_72h_microgrid_bess_balance", "diesel_mw"),
+    ("S21", "v5_exp2_coupled_72h_factorial_dispatch", "bess_charge_mw"),
+    ("S22", "v5_exp2_coupled_72h_summary", "survivable_pv_mw"),
+    ("S22", "v5_exp5_techno_economics_pareto", "capex_usd_m"),
+    ("S22", "v5_exp5_conditional_incremental_bcr", "solar_climate_factor"),
+])
+def test_extended_mutation(monkeypatch, section, filename, column):
+    from src.verify_si import indirect, microgrid
+    from src.verify_economics import verify_replacement
+    from src.run_cuet_minimal_demo import parameters
+    original = pd.read_csv
+
+    def tamper(path, *args, **kwargs):
+        data = original(path, *args, **kwargs)
+        if Path(path).stem == filename:
+            data[column] += 1
+        return data
+
+    monkeypatch.setattr(pd, "read_csv", tamper)
+    with pytest.raises(ValueError, match=section + "|path expectation bess_charge_mw"):
+        if section == "S20":
+            indirect(TABLES)
+        elif section == "S21":
+            microgrid(TABLES, parameters(TABLES))
+        else:
+            verify_replacement(TABLES)
+
+
+def test_forward_engine_in_isolation():
+    import os
+    import subprocess
+    import sys
+    result = subprocess.run([sys.executable, "-B", str(TABLES.parent/"src"/"run_cuet_minimal_demo.py")],
+                            cwd=TABLES, env={**os.environ, "PYTHONPATH": ""},
+                            check=True, text=True, capture_output=True)
+    assert "CUET forward demo PASS" in result.stdout
+    assert "Eq. 5 PASS" in result.stdout and "Eq. 6 PASS" in result.stdout
